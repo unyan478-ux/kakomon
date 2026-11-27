@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>共テ過去問</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="共テ過去問">
+<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191E" media="(prefers-color-scheme: dark)">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #F4F2EE; --surface: #FFFFFF; --surface2: #ECE9E3; --line: #DAD5CC;
+  --ink: #1D2430; --muted: #646B76; --faint: #8F959E;
+  --accent: #1F4A7A; --accent-ink: #FFFFFF; --accent-soft: #DCE7F3;
+  --ok: #1A7A48; --ok-soft: #DDF1E5; --ng: #B83227; --ng-soft: #F8E1DE; --warn: #9A5B00; --warn-soft: #FBEBD0;
+  --paper: #FFFFFF;
+  --r: 12px;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16191E; --surface: #20242B; --surface2: #2A2F37; --line: #363C46;
+    --ink: #E8EAED; --muted: #A4AAB3; --faint: #7D838C;
+    --accent: #8DB8E8; --accent-ink: #0E1A28; --accent-soft: #23364C;
+    --ok: #6FD19B; --ok-soft: #173826; --ng: #FF8E84; --ng-soft: #42201D; --warn: #F2B866; --warn-soft: #3D2C12;
+    --paper: #F2F0EB;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body {
+  font: 15px/1.55 system-ui, -apple-system, "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif;
+  -webkit-text-size-adjust: 100%; min-height: 100vh;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 22px 4px 8px; letter-spacing: .04em; }
+small, .muted { color: var(--muted); }
+a { color: var(--accent); }
+
+/* ---------- home ---------- */
+.home { max-width: 720px; margin: 0 auto; padding: calc(var(--safe-t) + 12px) 16px calc(var(--safe-b) + 40px); }
+.top { display: flex; align-items: center; gap: 10px; padding: 4px 4px 0; }
+.top h1 { font-size: 20px; margin: 0; letter-spacing: .02em; }
+.top .days { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.top .days b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; margin: 0 2px; }
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding: 2px 4px; }
+.sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.sync.ok::before { background: var(--ok); } .sync.syncing::before { background: var(--accent); }
+.sync.offline::before { background: var(--warn); } .sync.auth::before, .sync.error::before { background: var(--ng); }
+.today { display: flex; gap: 8px; margin-top: 12px; }
+.stat { flex: 1; background: var(--surface); border-radius: var(--r); padding: 10px 12px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: 12px; color: var(--muted); }
+.card { background: var(--surface); border-radius: var(--r); overflow: hidden; margin-bottom: 10px; }
+.card-h { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.card-h b { font-size: 15px; }
+.card-h .note { font-size: 12px; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 1px 6px; }
+.card-h .sum { margin-left: auto; font-size: 12px; color: var(--muted); }
+.dl { font-size: 12px; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.dl.have { color: var(--ok); border-color: transparent; padding: 3px 0; }
+.row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; width: 100%; text-align: left;
+  padding: 11px 14px; border-top: 1px solid var(--line); min-height: 52px; }
+.row:first-of-type { border-top: 0; }
+.card-h + .row { border-top: 0; }
+.row:active { background: var(--surface2); }
+.row .q { font-weight: 600; white-space: nowrap; }
+.row .meta { font-size: 13px; color: var(--muted); }
+.row .meta .ex { color: var(--ink); }
+.row.dim { opacity: .45; }
+.st { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--faint); text-align: right; }
+.st.good { color: var(--ok); font-weight: 600; } .st.mid { color: var(--warn); font-weight: 600; } .st.bad { color: var(--ng); font-weight: 600; }
+.st.draft { color: var(--accent); font-weight: 600; }
+.st small { display: block; font-weight: 400; font-size: 11px; color: var(--faint); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-size: 14px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 4px 0; }
+.empty { padding: 16px 14px; color: var(--muted); font-size: 14px; }
+.setup { background: var(--accent-soft); border-radius: var(--r); padding: 14px; margin-top: 14px; }
+.setup b { display: block; margin-bottom: 4px; }
+.setup p { margin: 4px 0 10px; font-size: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: var(--accent-ink);
+  border-radius: 10px; padding: 10px 16px; font-weight: 600; min-height: 44px; }
+.btn.sub { background: var(--surface2); color: var(--ink); font-weight: 500; }
+.btn.line { background: transparent; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.btn.danger { background: transparent; color: var(--ng); border: 1px solid var(--line); font-weight: 500; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel { background: var(--surface); border-radius: var(--r); padding: 14px; margin-bottom: 10px; }
+.panel h3 { font-size: 15px; margin: 0 0 6px; }
+.panel p { margin: 6px 0; font-size: 14px; }
+.panel textarea { width: 100%; font: 13px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+  background: var(--bg); color: var(--ink); resize: vertical; min-height: 44px; }
+.msg { font-size: 13px; margin-top: 8px; color: var(--muted); min-height: 1em; }
+.msg.bad { color: var(--ng); }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 32px; }
+.checks input { width: 18px; height: 18px; accent-color: var(--accent); }
+.bar-prog { height: 6px; border-radius: 3px; background: var(--surface2); overflow: hidden; margin-top: 8px; }
+.bar-prog i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+details.more > summary { list-style: none; cursor: pointer; font-size: 13px; color: var(--muted); padding: 10px 4px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: " ▾"; }
+details.more[open] > summary::after { content: " ▴"; }
+.foot { font-size: 12px; color: var(--faint); margin: 18px 4px; line-height: 1.7; }
+
+/* ---------- solve ---------- */
+.solve { min-height: 100vh; }
+.sbar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: calc(var(--safe-t) + 6px) 8px 6px; display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--line); }
+.sbar .back { width: 40px; height: 40px; font-size: 26px; line-height: 1; border-radius: 10px; flex: none; }
+.sbar .ttl { min-width: 0; flex: 1; line-height: 1.25; }
+.sbar .ttl b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar .ttl small { font-size: 12px; white-space: nowrap; }
+.timer { display: flex; flex-direction: column; align-items: flex-end; padding: 2px 8px; border-radius: 10px; min-width: 76px; }
+.timer span { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.timer small { font-size: 11px; }
+.timer.over span { color: var(--warn); }
+.timer.paused span { color: var(--faint); }
+.tools { display: flex; align-items: center; gap: 6px; padding: 6px 8px; flex-wrap: wrap; }
+.tools .sp { flex: 1; }
+.tbtn { min-width: 40px; height: 36px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; padding: 0 10px; }
+.tbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.zoomv { font-size: 12px; color: var(--muted); min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+.player { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--surface); border-radius: 10px; padding: 6px 10px; }
+.player .play { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 16px; flex: none; }
+.player input[type=range] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+.player .pt { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+#pages { overflow-x: auto; overflow-y: hidden; padding: 4px 0 0; -webkit-overflow-scrolling: touch; }
+.pgs { margin: 0 auto; }
+.pg { position: relative; background: var(--paper); margin: 0 auto 8px; box-shadow: 0 0 0 1px var(--line); }
+.pg canvas { display: block; width: 100%; height: 100%; }
+.pg .pno { position: absolute; left: 4px; top: 2px; font-size: 11px; color: #888; }
+.loading { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+.loading .bar-prog { max-width: 240px; margin: 12px auto 0; }
+.pause-cover { position: fixed; inset: 0; z-index: 30; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  font-size: 18px; }
+.pause-cover small { font-size: 14px; }
+.spacer { height: 80px; }
+
+/* answer sheet */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(0,0,0,.08); padding-bottom: var(--safe-b); max-width: 760px; margin: 0 auto; border-radius: 14px 14px 0 0; }
+.sheet-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; }
+.sheet-h .tog { flex: 1; text-align: left; display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.sheet-h .tog b { font-size: 15px; }
+.sheet-h .tog small { font-variant-numeric: tabular-nums; }
+.sheet-h .tog::after { content: "▲"; font-size: 11px; color: var(--muted); }
+.sheet.open .sheet-h .tog::after { content: "▼"; }
+.sheet-b { display: none; }
+.sheet.open .sheet-b { display: block; }
+.slots { position: relative; max-height: 34vh; overflow-y: auto; padding: 2px 12px 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-content: flex-start; }
+.grp { display: flex; align-items: flex-end; gap: 3px; flex-wrap: wrap; }
+.grp .lab { font-size: 11px; color: var(--muted); align-self: center; margin-right: 2px; white-space: nowrap; }
+.slot { display: flex; flex-direction: column; align-items: center; min-width: 38px; border: 1.5px solid var(--line); border-radius: 8px; padding: 1px 4px 3px; background: var(--bg); }
+.slot small { font-size: 10px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+.slot b { font-size: 18px; line-height: 1.15; min-height: 21px; font-variant-numeric: tabular-nums; }
+.slot.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.slot.filled { background: var(--accent-soft); }
+.slot.ok { background: var(--ok-soft); border-color: transparent; }
+.slot.ng { background: var(--ng-soft); border-color: transparent; }
+.slot .cr { font-size: 11px; color: var(--ok); font-weight: 700; line-height: 1.2; }
+.keys { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); gap: 6px; padding: 8px 12px 10px; border-top: 1px solid var(--line); }
+.key { height: 44px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.key:active { background: var(--accent-soft); }
+.key.fn { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+/* ---------- result ---------- */
+.result { max-width: 720px; margin: 0 auto; padding-bottom: calc(var(--safe-b) + 40px); }
+.res-top { text-align: center; padding: 18px 16px 6px; }
+.res-top .big { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.res-top .big small { font-size: 18px; font-weight: 500; }
+.res-top .sub { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.res-top .sub b { color: var(--ink); }
+.result .btns { justify-content: center; padding: 10px 16px; }
+.items { margin: 6px 16px; background: var(--surface); border-radius: var(--r); overflow: hidden; }
+.it { display: grid; grid-template-columns: 26px 1fr auto; gap: 2px 10px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.it:first-child { border-top: 0; }
+.it .mk { font-size: 17px; font-weight: 700; text-align: center; }
+.it.ok .mk { color: var(--ok); } .it.ng .mk { color: var(--ng); } .it.part .mk { color: var(--warn); }
+.it .lb { font-weight: 600; }
+.it .lb small { font-weight: 400; margin-left: 6px; }
+.it .an { grid-column: 2; font-size: 13px; color: var(--muted); }
+.it .an b { color: var(--ink); font-weight: 600; }
+.it.ng .an .you { color: var(--ng); }
+.it .pt { grid-row: 1 / span 2; grid-column: 3; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+.hist { margin: 6px 16px; background: var(--surface); border-radius: var(--r); }
+.hist div { display: flex; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+.hist div:first-child { border-top: 0; }
+.result h2 { margin: 20px 20px 8px; }
+
+#toast { position: fixed; left: 50%; bottom: calc(var(--safe-b) + 90px); transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 50; transition: .2s; max-width: calc(100vw - 32px); }
+#toast.show { opacity: 1; transform: translateX(-50%); }
+@media (min-width: 760px) {
+  .slots { position: relative; max-height: 40vh; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file-in" accept=".json,application/json" hidden>
+<script>window.CATALOG = {"v":1,"exams":[{"id":"2026h","year":2026,"kind":"本試験","name":"2026年 本試験","subjects":[{"id":"kokugo","name":"国語","short":"国語","minutes":90,"kind":"jp","q":"2026h/kokugo_q.pdf","crop":[[228,97,467,686],[53,64,467,686],[0,75,467,686],[53,75,467,686],[0,75,468,686],[184,71,467,686],[0,75,467,686],[213,76,467,686],[0,75,467,686],[213,76,467,686],[0,75,467,686],[153,76,467,686],[51,55,468,686],[0,56,467,686],[51,56,467,686],[0,56,468,686],[115,56,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[153,76,467,686],[0,76,468,686],[53,76,467,686],[0,94,467,686],[228,95,467,686],[0,95,467,686],[70,64,467,686],[0,66,467,686],[53,64,467,686],[0,76,467,686],[48,76,467,686],[0,95,467,686],[133,95,467,686],[53,64,468,686],[0,81,468,686],[163,81,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[193,76,467,686],[0,76,467,686],[91,64,468,686],[0,81,478,686],[53,76,467,686],[0,76,467,686],[93,76,468,686],[0,76,467,686]],"daimon":[{"n":1,"pts":45,"pages":[2,12],"min":19,"items":[{"slots":["1"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["3"],"ans":["1"],"pts":2,"sec":"1"},{"slots":["4"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["5"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["6"],"ans":["3"],"pts":7,"sec":"2"},{"slots":["7"],"ans":["2"],"pts":7,"sec":"3"},{"slots":["8"],"ans":["2"],"pts":7,"sec":"4"},{"slots":["9"],"ans":["3"],"pts":7,"sec":"5"},{"slots":["10"],"ans":["1"],"pts":7,"sec":"6"}]},{"n":2,"pts":45,"pages":[13,26],"min":21,"items":[{"slots":["11"],"ans":["2"],"pts":6,"sec":"1"},{"slots":["12"],"ans":["3"],"pts":6,"sec":"2"},{"slots":["13"],"ans":["4"],"pts":6,"sec":"3"},{"slots":["14"],"ans":["1"],"pts":6,"sec":"4"},{"slots":["15"],"ans":["2"],"pts":7,"sec":"5"},{"slots":["16"],"ans":["1"],"pts":7,"sec":"6"},{"slots":["17"],"ans":["4"],"pts":7,"sec":"6"}]},{"n":3,"pts":20,"pages":[27,33],"min":10,"items":[{"slots":["18"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["19"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["20","21"],"ans":["1","6"],"pts":6,"sec":"3","unordered":true,"each":3},{"slots":["22"],"ans":["3"],"pts":5,"sec":"3"}]},{"n":4,"pts":45,"pages":[34,41],"min":17,"items":[{"slots":["23"],"ans":["1"],"pts":5,"sec":"1"},{"slots":["24"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["25"],"ans":["4"],"pts":5,"sec":"1"},{"slots":["26"],"ans":["2"],"pts":7,"sec":"2"},{"slots":["27"],"ans":["2"],"pts":7,"sec":"3"},{"slots":["28"],"ans":["4"],"pts":8,"sec":"4"},{"slots":["29"],"ans":["4"],"pts":8,"sec":"5"}]},{"n":5,"pts":45,"pages":[42,47],"min":16,"items":[{"slots":["30"],"ans":["4"],"pts":4,"sec":"1"},{"slots":["31"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["32"],"ans":["3"],"pts":6,"sec":"2"},{"slots":["33"],"ans":["2"],"pts":5,"sec":"3"},{"slots":["34"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["35"],"ans":["1"],"pts":6,"sec":"5"},{"slots":["36"],"ans":["2"],"pts":7,"sec":"6"},{"slots":["37"],"ans":["2"],"pts":8,"sec":"7"}]}]},{"id":"kosei","name":"公共、政治・経済","short":"公共政経","minutes":60,"kind":"jp","q":"2026h/kosei_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,463,681],[68,41,516,681],[56,41,462,681],[58,41,462,681],[53,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[54,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[53,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],null,[88,41,516,681],[58,41,462,681],[68,41,516,681]],"daimon":[{"n":1,"pts":12,"pages":[1,4],"min":6,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["6"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":2,"pts":13,"pages":[5,9],"min":9,"items":[{"slots":["5"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["6"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["7"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["8"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":3,"pts":19,"pages":[10,16],"min":10,"items":[{"slots":["9","10"],"ans":["12",""],"pts":4,"sec":"1","cond":{"on":"9","map":{"1":"5","2":"2"},"slot":"10"}},{"slots":["11"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["12"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["13"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["14"],"ans":["6"],"pts":3,"sec":"5"},{"slots":["15"],"ans":["4"],"pts":3,"sec":"6"}]},{"n":4,"pts":19,"pages":[18,24],"min":10,"items":[{"slots":["16"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["17"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["18"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["19"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["20"],"ans":["1"],"pts":3,"sec":"5"},{"slots":["21","22"],"ans":["12",""],"pts":4,"sec":"6","cond":{"on":"21","map":{"1":"4","2":"3"},"slot":"22"}}]},{"n":5,"pts":18,"pages":[26,31],"min":10,"items":[{"slots":["23"],"ans":["6"],"pts":3,"sec":"1"},{"slots":["24"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["25"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["26"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["27"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["28"],"ans":["6"],"pts":3,"sec":"6"}]},{"n":6,"pts":19,"pages":[32,39],"min":10,"items":[{"slots":["29"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["30"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["31"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["32"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["33"],"ans":["2"],"pts":3,"sec":"5"},{"slots":["34"],"ans":["3"],"pts":3,"sec":"6"}]}]},{"id":"er","name":"英語リーディング","short":"英R","minutes":80,"kind":"en","q":"2026h/er_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[56,69,462,681],[58,69,462,681],[68,70,462,681],[56,69,462,681],[68,66,462,681],[56,69,462,681],[68,70,462,681],[68,70,462,681],[44,69,462,681],[58,69,462,681],[58,69,462,681],[68,66,462,681],[68,70,462,681],[56,69,462,681],[68,70,462,681],[58,69,462,681],[68,66,462,681],[68,66,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,66,462,681],[58,70,462,681],[56,69,462,681],[68,80,462,681],[58,70,462,681],[58,70,462,681],[68,80,462,681],[68,70,462,681]],"daimon":[{"n":1,"pts":6,"pages":[1,2],"min":4,"items":[{"slots":["1"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["1"],"pts":2,"sec":"2"},{"slots":["3"],"ans":["2"],"pts":2,"sec":"3"}]},{"n":2,"pts":12,"pages":[3,5],"min":7,"items":[{"slots":["4"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["5"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["6"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["7"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":3,"pts":9,"pages":[6,7],"min":5,"items":[{"slots":["8"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["9","10","11","12"],"ans":["2","3","5","1"],"pts":3,"sec":"2"},{"slots":["13"],"ans":["4"],"pts":3,"sec":"3"}]},{"n":4,"pts":12,"pages":[8,10],"min":8,"items":[{"slots":["14"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["15"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["16"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":5,"pts":16,"pages":[11,15],"min":11,"items":[{"slots":["18"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["19"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["20"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["21"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["22","23"],"ans":["3","5"],"pts":4,"sec":"5","unordered":true,"each":2}]},{"n":6,"pts":12,"pages":[16,20],"min":11,"items":[{"slots":["24","25"],"ans":["1","4"],"pts":3,"sec":"1","unordered":true},{"slots":["26","27","28","29"],"ans":["3","4","1","5"],"pts":3,"sec":"2"},{"slots":["30"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["31"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":7,"pts":16,"pages":[21,25],"min":13,"items":[{"slots":["32"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["33","34"],"ans":["1","4"],"pts":4,"sec":"2","unordered":true},{"slots":["35"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["36"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["37"],"ans":["4"],"pts":3,"sec":"5"}]},{"n":8,"pts":17,"pages":[26,31],"min":15,"items":[{"slots":["38"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["39"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["40","41","42"],"ans":["3","5","1"],"pts":4,"sec":"3","unordered":true},{"slots":["43"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["44"],"ans":["3"],"pts":4,"sec":"5"}]}]},{"id":"el","name":"英語リスニング","short":"英L","minutes":30,"kind":"listen","q":"2026h/el_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[44,70,462,681],[49,66,467,681],[68,66,462,681],[61,66,472,681],[28,69,473,681],[54,66,476,681],[63,71,462,681],[56,69,462,681],[68,71,462,681],[56,69,481,681],[68,71,462,681],[60,70,462,681],[56,69,462,681],[58,66,462,681],[58,69,462,681],[63,69,462,681],[88,70,462,681],[56,69,462,681],[60,70,462,681],[58,65,463,681]],"daimon":[{"n":1,"pts":28,"pages":[1,6],"min":5,"items":[{"slots":["1"],"ans":["2"],"pts":4,"sec":"A-1"},{"slots":["2"],"ans":["3"],"pts":4,"sec":"A-2"},{"slots":["3"],"ans":["3"],"pts":4,"sec":"A-3"},{"slots":["4"],"ans":["4"],"pts":4,"sec":"A-4"},{"slots":["5"],"ans":["2"],"pts":3,"sec":"B-5"},{"slots":["6"],"ans":["1"],"pts":3,"sec":"B-6"},{"slots":["7"],"ans":["2"],"pts":3,"sec":"B-7"},{"slots":["8"],"ans":["2"],"pts":3,"sec":"B-8"}],"script":[2,2],"audio":[0.0,282.8]},{"n":2,"pts":12,"pages":[7,9],"min":3,"items":[{"slots":["9"],"ans":["2"],"pts":4,"sec":"9"},{"slots":["10"],"ans":["4"],"pts":4,"sec":"10"},{"slots":["11"],"ans":["1"],"pts":4,"sec":"11"}],"script":[2,4],"audio":[282.8,459.0]},{"n":3,"pts":18,"pages":[10,11],"min":4,"items":[{"slots":["12"],"ans":["3"],"pts":3,"sec":"12"},{"slots":["13"],"ans":["1"],"pts":3,"sec":"13"},{"slots":["14"],"ans":["3"],"pts":3,"sec":"14"},{"slots":["15"],"ans":["4"],"pts":3,"sec":"15"},{"slots":["16"],"ans":["2"],"pts":3,"sec":"16"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"17"}],"script":[4,6],"audio":[459.0,679.5]},{"n":4,"pts":12,"pages":[12,14],"min":6,"items":[{"slots":["18","19","20","21"],"ans":["2","4","1","5"],"pts":4,"sec":"A-18"},{"slots":["22"],"ans":["3"],"pts":1,"sec":"A-22"},{"slots":["23"],"ans":["4"],"pts":1,"sec":"A-23"},{"slots":["24"],"ans":["6"],"pts":1,"sec":"A-24"},{"slots":["25"],"ans":["1"],"pts":1,"sec":"A-25"},{"slots":["26"],"ans":["3"],"pts":4,"sec":"B-26"}],"script":[6,8],"audio":[679.5,1014.9]},{"n":5,"pts":16,"pages":[15,19],"min":7,"items":[{"slots":["27"],"ans":["4"],"pts":3,"sec":"27"},{"slots":["28","29"],"ans":["6","3"],"pts":2,"sec":"28"},{"slots":["30","31"],"ans":["2","5"],"pts":2,"sec":"30"},{"slots":["32"],"ans":["2"],"pts":4,"sec":"32"},{"slots":["33"],"ans":["2"],"pts":5,"sec":"33"}],"script":[8,10],"audio":[1014.9,1416.7]},{"n":6,"pts":14,"pages":[20,22],"min":6,"items":[{"slots":["34"],"ans":["1"],"pts":3,"sec":"A-34"},{"slots":["35"],"ans":["2"],"pts":3,"sec":"A-35"},{"slots":["36"],"ans":["1"],"pts":4,"sec":"B-36"},{"slots":["37"],"ans":["3"],"pts":4,"sec":"B-37"}],"script":[10,11],"audio":[1416.7,1746.9]}],"script":"2026h/el_script.pdf","scrop":[[44,50,551,824],[44,50,552,824],[44,47,552,824],[44,47,552,824],[44,45,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824]],"audio":"2026h/el_audio.mp3"},{"id":"m1a","name":"数学Ⅰ・A","short":"数ⅠA","minutes":70,"kind":"math","q":"2026h/m1a_q.pdf","crop":[[56,78,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[98,41,462,703],[56,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[58,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703]],"daimon":[{"n":1,"pts":30,"pages":[1,6],"min":18,"items":[{"slots":["ア"],"ans":["6"],"pts":2},{"slots":["イ"],"ans":["8"],"pts":2},{"slots":["ウ","エ"],"ans":["3","2"],"pts":2},{"slots":["オ"],"ans":["6"],"pts":2},{"slots":["カ","キ"],"ans":["5","6"],"pts":2},{"slots":["ク"],"ans":["1"],"pts":2},{"slots":["ケ"],"ans":["4"],"pts":2},{"slots":["コ","サ"],"ans":["4","2"],"pts":3},{"slots":["シ","ス","セ","ソ"],"ans":["7","2","4","5"],"pts":3},{"slots":["タ","チ","ツ","テ"],"ans":["1","2","1","3"],"pts":2},{"slots":["ト","ナ","ニ","ヌ"],"ans":["1","5","1","3"],"pts":2},{"slots":["ネ","ノ","ハ"],"ans":["2","1","2"],"pts":2},{"slots":["ヒ","フ","ヘ"],"ans":["2","1","2"],"pts":4}]},{"n":2,"pts":30,"pages":[7,16],"min":21,"items":[{"slots":["ア","イ"],"ans":["0","5"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["2","-","3"],"pts":2},{"slots":["カ"],"ans":["3"],"pts":2},{"slots":["キ","ク","ケ","コ"],"ans":["-","2","4","1"],"pts":2},{"slots":["サ","シ"],"ans":["0","6"],"pts":4},{"slots":["ス","セ"],"ans":["2","6"],"pts":3,"unordered":true},{"slots":["ソ"],"ans":["2"],"pts":3},{"slots":["タ"],"ans":["6"],"pts":3},{"slots":["チ","ツ"],"ans":["1","3"],"pts":3},{"slots":["テ"],"ans":["2"],"pts":3},{"slots":["ト","ナ"],"ans":["7","2"],"pts":3}]},{"n":3,"pts":20,"pages":[17,20],"min":11,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ","ウ"],"ans":["5","3"],"pts":3},{"slots":["エ","オ","カ"],"ans":["4","4","0"],"pts":3},{"slots":["キ","ク"],"ans":["1","4"],"pts":3},{"slots":["ケ","コ"],"ans":["5","2"],"pts":3},{"slots":["サ","シ"],"ans":["1","6"],"pts":2},{"slots":["ス","セ","ソ"],"ans":["6","1","2"],"pts":4}]},{"n":4,"pts":20,"pages":[21,26],"min":14,"items":[{"slots":["ア","イ"],"ans":["4","9"],"pts":3},{"slots":["ウ","エ","オ","カ"],"ans":["1","9","1","3"],"pts":3},{"slots":["キ","ク","ケ"],"ans":["2","2","7"],"pts":2},{"slots":["コ","サ"],"ans":["1","6"],"pts":2},{"slots":["シ","ス","セ"],"ans":["1","2","7"],"pts":3},{"slots":["ソ"],"ans":["4"],"pts":2},{"slots":["タ","チ"],"ans":["1","9"],"pts":3},{"slots":["ツ","テ","ト","ナ","ニ","ヌ"],"ans":["4","9","2","2","7","0"],"pts":2}]}]},{"id":"m2bc","name":"数学Ⅱ・B・C","short":"数ⅡBC","minutes":70,"kind":"math","q":"2026h/m2bc_q.pdf","crop":[[127,92,462,703],[56,41,462,703],[68,65,462,703],[68,71,462,703],[78,70,462,703],[78,70,462,703],[78,70,462,703],[56,69,462,703],[68,68,462,703],[68,68,462,703],[78,68,462,703],[78,56,462,703],[56,69,462,703],[88,70,462,703],[78,66,462,703],[88,69,462,703],[68,68,462,703],[78,1,462,728],[56,42,462,703],[78,68,462,703],[68,54,462,703],[78,68,462,703],[68,71,462,703],[56,42,462,703],[68,70,462,703],[78,68,462,703],[88,69,462,703],[68,71,462,703],[58,71,462,703],[56,42,462,703],[68,68,462,703],[78,69,462,703],[68,68,462,703],[78,68,462,703],[56,42,462,703],[78,66,462,703],[78,66,462,703],[88,69,462,703],[68,66,462,703],[88,70,462,703]],"daimon":[{"n":1,"pts":15,"pages":[2,7],"min":9,"items":[{"slots":["ア","イ","ウ"],"ans":["-","1","6"],"pts":2},{"slots":["エ","オ","カ","キ"],"ans":["2","3","3","3"],"pts":2},{"slots":["ク","ケ"],"ans":["2","9"],"pts":2},{"slots":["コ","サ","シ"],"ans":["0","1","0"],"pts":2},{"slots":["ス"],"ans":["2"],"pts":2},{"slots":["セ"],"ans":["0"],"pts":3},{"slots":["ソ"],"ans":["4"],"pts":2}]},{"n":2,"pts":15,"pages":[8,12],"min":9,"items":[{"slots":["ア"],"ans":["1"],"pts":1},{"slots":["イ","ウ"],"ans":["4","5"],"pts":2},{"slots":["エ","オ"],"ans":["3","2"],"pts":2},{"slots":["カ","キ"],"ans":["3","6"],"pts":2},{"slots":["ク","ケ"],"ans":["1","1"],"pts":2},{"slots":["コ"],"ans":["4"],"pts":2},{"slots":["サ","シ","ス"],"ans":["1","1","6"],"pts":2},{"slots":["セ"],"ans":["8"],"pts":2}]},{"n":3,"pts":22,"pages":[13,18],"min":13,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ","ウ"],"ans":["1","9"],"pts":2},{"slots":["エ","オ"],"ans":["3","5"],"pts":2},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["0"],"pts":2},{"slots":["ク","ケ"],"ans":["8","0"],"pts":2},{"slots":["コ"],"ans":["1"],"pts":2},{"slots":["サ","シ","ス","セ","ソ"],"ans":["-","1","1","1","2"],"pts":2},{"slots":["タ","チ","ツ"],"ans":["1","2","4"],"pts":2,"unordered":true},{"slots":["テ","ト"],"ans":["1","4"],"pts":2,"unordered":true},{"slots":["ナ"],"ans":["4"],"pts":2}]},{"n":4,"pts":16,"pages":[19,23],"min":9,"items":[{"slots":["ア","イ"],"ans":["3","4"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["7","1","1"],"pts":2},{"slots":["カ"],"ans":["0"],"pts":1},{"slots":["キ","ク","ケ"],"ans":["2","3","2"],"pts":2},{"slots":["コ","サ"],"ans":["0","5"],"pts":2},{"slots":["シ","ス","セ"],"ans":["2","-","3"],"pts":1},{"slots":["ソ","タ"],"ans":["3","2"],"pts":2},{"slots":["チ","ツ"],"ans":["7","6"],"pts":4}],"choice":"選択（第4〜7問から3問）"},{"n":5,"pts":16,"pages":[24,29],"min":15,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ"],"ans":["5"],"pts":2},{"slots":["ウ","エ"],"ans":["0","3"],"pts":2},{"slots":["オ"],"ans":["7"],"pts":2},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["2"],"pts":2},{"slots":["ク","ケ"],"ans":["1","0"],"pts":2,"dep":["キ"]},{"slots":["コ","サ"],"ans":["1","1"],"pts":2}],"choice":"選択（第4〜7問から3問）"},{"n":6,"pts":16,"pages":[30,34],"min":10,"items":[{"slots":["ア"],"ans":["4"],"pts":2},{"slots":["イ"],"ans":["1"],"pts":2},{"slots":["ウ"],"ans":["2"],"pts":1},{"slots":["エ","オ","カ"],"ans":["1","2","7"],"pts":2},{"slots":["キ","ク","ケ"],"ans":["1","2","9"],"pts":2},{"slots":["コ"],"ans":["7"],"pts":2},{"slots":["サ"],"ans":["4"],"pts":2},{"slots":["シ"],"ans":["3"],"pts":3}],"choice":"選択（第4〜7問から3問）"},{"n":7,"pts":16,"pages":[35,40],"min":10,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ","ウ","エ","オ","カ"],"ans":["5","3","4","3","4"],"pts":2},{"slots":["キ","ク"],"ans":["6","9"],"pts":2},{"slots":["ケ"],"ans":["1"],"pts":1},{"slots":["コ"],"ans":["1"],"pts":2},{"slots":["サ"],"ans":["2"],"pts":2},{"slots":["シ"],"ans":["3"],"pts":1},{"slots":["ス"],"ans":["2"],"pts":2},{"slots":["セ"],"ans":["3"],"pts":2}],"choice":"選択（第4〜7問から3問）"}]},{"id":"phy","name":"物理","short":"物理","minutes":60,"kind":"sci","q":"2026h/phy_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[56,41,462,681],[64,41,516,681],[58,41,462,681],[58,41,462,681],[78,41,516,681],[46,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":25,"pages":[1,7],"min":15,"items":[{"slots":["1"],"ans":["5"],"pts":5,"sec":"1"},{"slots":["2"],"ans":["1"],"pts":2,"sec":"2"},{"slots":["3"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["4"],"ans":["2"],"pts":5,"sec":"3"},{"slots":["5"],"ans":["2"],"pts":5,"sec":"4"},{"slots":["6"],"ans":["1"],"pts":5,"sec":"5"}]},{"n":2,"pts":25,"pages":[8,12],"min":13,"items":[{"slots":["7"],"ans":["4"],"pts":5,"sec":"1"},{"slots":["8"],"ans":["3"],"pts":5,"sec":"2"},{"slots":["9"],"ans":["2"],"pts":5,"sec":"2"},{"slots":["10"],"ans":["6"],"pts":5,"sec":"3"},{"slots":["11"],"ans":["6"],"pts":5,"sec":"4"}]},{"n":3,"pts":25,"pages":[13,18],"min":14,"items":[{"slots":["12"],"ans":["5"],"pts":5,"sec":"A-1"},{"slots":["13"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["14"],"ans":["3"],"pts":4,"sec":"A-3"},{"slots":["15"],"ans":["3"],"pts":4,"sec":"B-4"},{"slots":["16"],"ans":["4"],"pts":4,"sec":"B-5"},{"slots":["17"],"ans":["2"],"pts":4,"sec":"B-6"}]},{"n":4,"pts":25,"pages":[19,23],"min":13,"items":[{"slots":["18"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["19"],"ans":["7"],"pts":5,"sec":"2"},{"slots":["20"],"ans":["3"],"pts":5,"sec":"3"},{"slots":["21"],"ans":["8"],"pts":5,"sec":"4"},{"slots":["22"],"ans":["1"],"pts":5,"sec":"5"}]}]},{"id":"chem","name":"化学","short":"化学","minutes":60,"kind":"sci","q":"2026h/chem_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[93,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[118,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,463,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681]],"daimon":[{"n":1,"pts":20,"pages":[1,6],"min":11,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["5"],"ans":["3"],"pts":4,"sec":"5"},{"slots":["6"],"ans":["2"],"pts":4,"sec":"5"}]},{"n":2,"pts":20,"pages":[7,11],"min":11,"items":[{"slots":["7"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["8"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["9"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["10"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["11"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["12"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":3,"pts":20,"pages":[12,17],"min":10,"items":[{"slots":["13"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["15"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["16"],"ans":["5"],"pts":3,"sec":"4"},{"slots":["17"],"ans":["3"],"pts":4,"sec":"5"},{"slots":["18"],"ans":["4"],"pts":4,"sec":"5"}]},{"n":4,"pts":20,"pages":[18,23],"min":10,"items":[{"slots":["19"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["20"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["21"],"ans":["3"],"pts":2,"sec":"3"},{"slots":["22"],"ans":["1"],"pts":1,"sec":"3"},{"slots":["23"],"ans":["4"],"pts":4,"sec":"4"},{"slots":["24"],"ans":["6"],"pts":3,"sec":"5"},{"slots":["25"],"ans":["3"],"pts":1,"sec":"5"},{"slots":["26"],"ans":["2"],"pts":1,"sec":"5"},{"slots":["27"],"ans":["4"],"pts":1,"sec":"5"}]},{"n":5,"pts":20,"pages":[24,29],"min":12,"items":[{"slots":["28"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["29"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["30"],"ans":["5"],"pts":3,"sec":"2"},{"slots":["31"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["32"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["33"],"ans":["8"],"pts":4,"sec":"3"}]}]},{"id":"bio","name":"生物","short":"生物","minutes":60,"kind":"sci","q":"2026h/bio_q.pdf","crop":[[56,76,462,681],[58,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[58,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[78,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],null,[88,41,516,681],null,[88,41,516,681]],"daimon":[{"n":1,"pts":20,"pages":[1,6],"min":11,"items":[{"slots":["1"],"ans":["2"],"pts":4,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["3"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["4"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["5"],"ans":["4"],"pts":4,"sec":"4"}]},{"n":2,"pts":20,"pages":[7,12],"min":11,"items":[{"slots":["6"],"ans":["2"],"pts":4,"sec":"1"},{"slots":["7","8"],"ans":["3","6"],"pts":6,"sec":"2","unordered":true,"each":3},{"slots":["9"],"ans":["2"],"pts":5,"sec":"3"},{"slots":["10"],"ans":["3"],"pts":5,"sec":"3"}]},{"n":3,"pts":20,"pages":[13,18],"min":11,"items":[{"slots":["11"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["12"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["13"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["14"],"ans":["1"],"pts":5,"sec":"2"},{"slots":["15"],"ans":["3"],"pts":4,"sec":"3"}]},{"n":4,"pts":20,"pages":[19,26],"min":11,"items":[{"slots":["16"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["17"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["18"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["19"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["20"],"ans":["2"],"pts":5,"sec":"3"}]},{"n":5,"pts":20,"pages":[27,32],"min":10,"items":[{"slots":["21"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["23"],"ans":["6"],"pts":5,"sec":"3","partial":{"vals":"23","pts":1}},{"slots":["24"],"ans":["2"],"pts":4,"sec":"4"},{"slots":["25"],"ans":["4"],"pts":4,"sec":"4"}]}]},{"id":"info","name":"情報Ⅰ","short":"情報","minutes":60,"kind":"info","q":"2026h/info_q.pdf","crop":[[56,78,462,681],[88,70,462,681],[68,66,462,681],[83,70,463,681],[68,66,462,681],[58,71,462,681],[68,71,462,681],[88,65,462,681],[56,69,462,681],[78,66,463,681],[78,66,462,681],[98,66,462,681],[73,66,462,681],[98,66,462,681],[68,71,462,681],[78,69,462,681],[78,70,462,681],[78,70,462,681],[68,66,462,681],[63,69,462,681],[56,69,463,681],[83,70,462,681],[68,66,462,681],[88,69,462,681],[68,66,462,681],[83,68,463,681],[56,69,462,681],[88,66,462,681],[68,66,462,681],[63,70,462,681],[68,71,462,681],[88,66,462,681],[68,66,462,681],[83,69,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,8],"min":12,"items":[{"slots":["ア","イ"],"ans":["0","3"],"pts":2},{"slots":["ウ"],"ans":["3"],"pts":2},{"slots":["エ","オ"],"ans":["e","4"],"pts":2},{"slots":["カ","キ","ク","ケ"],"ans":["9","6","6","9"],"pts":4},{"slots":["コ"],"ans":["0"],"pts":2},{"slots":["サ"],"ans":["3"],"pts":2},{"slots":["シ"],"ans":["5"],"pts":1},{"slots":["ス"],"ans":["2"],"pts":2},{"slots":["セ"],"ans":["2"],"pts":2},{"slots":["ソ"],"ans":["0"],"pts":1}]},{"n":2,"pts":30,"pages":[9,20],"min":16,"items":[{"slots":["ア","イ"],"ans":["2","4"],"pts":3,"unordered":true},{"slots":["ウ","エ","オ"],"ans":["4","8","1"],"pts":3},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["1"],"pts":2},{"slots":["ク"],"ans":["5"],"pts":2},{"slots":["ケ"],"ans":["2"],"pts":3},{"slots":["コ"],"ans":["7"],"pts":1},{"slots":["サ"],"ans":["3"],"pts":1},{"slots":["シ"],"ans":["0"],"pts":3},{"slots":["ス"],"ans":["2"],"pts":3},{"slots":["セ","ソ"],"ans":["3","5"],"pts":2},{"slots":["タ"],"ans":["0"],"pts":3},{"slots":["チ"],"ans":["0"],"pts":2}]},{"n":3,"pts":25,"pages":[21,26],"min":14,"items":[{"slots":["ア","イ","ウ"],"ans":["9","2","4"],"pts":3},{"slots":["エ"],"ans":["3"],"pts":1},{"slots":["オ"],"ans":["0"],"pts":1},{"slots":["カ","キ"],"ans":["1","2"],"pts":4,"unordered":true,"each":2},{"slots":["ク"],"ans":["5"],"pts":2},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["2"],"pts":2},{"slots":["サ"],"ans":["3"],"pts":2},{"slots":["シ"],"ans":["2"],"pts":2},{"slots":["ス"],"ans":["0"],"pts":2},{"slots":["セ"],"ans":["2"],"pts":2},{"slots":["ソ"],"ans":["5"],"pts":2}]},{"n":4,"pts":25,"pages":[27,34],"min":14,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ"],"ans":["3"],"pts":1},{"slots":["ウ"],"ans":["2"],"pts":2},{"slots":["エ","オ"],"ans":["2","5"],"pts":2},{"slots":["カ"],"ans":["3"],"pts":2},{"slots":["キ","ク"],"ans":["1","4"],"pts":4,"unordered":true,"each":2},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["0"],"pts":2},{"slots":["サ"],"ans":["3"],"pts":3},{"slots":["シ"],"ans":["2"],"pts":3},{"slots":["ス"],"ans":["1"],"pts":2}]}]}]},{"id":"2026t","year":2026,"kind":"追試験","name":"2026年 追試験","subjects":[{"id":"kokugo","name":"国語","short":"国語","minutes":90,"kind":"jp","q":"2026t/kokugo_q.pdf","crop":[[228,97,467,686],[53,55,467,686],[0,56,467,686],[53,56,467,686],[0,56,467,686],[199,81,467,686],[0,75,467,686],[228,76,467,686],[0,75,467,686],[133,76,467,686],[0,75,468,686],[193,76,467,686],[0,75,467,686],[228,95,467,686],[51,55,468,686],[0,56,468,686],[53,56,471,686],[0,56,468,686],[91,81,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[153,76,467,686],[0,76,467,686],[52,64,467,686],[0,66,467,686],[133,76,467,686],[0,76,468,686],[48,66,467,686],[0,100,467,686],[48,66,467,686],[0,100,467,686],[53,64,468,686],[0,81,467,686],[113,76,467,686],[0,76,468,686],[193,76,467,686],[0,71,467,686],[228,95,467,686],[0,95,467,686],[51,64,468,686],[0,81,469,686],[53,76,467,686],[0,76,467,686],[93,76,468,686],[0,76,467,686]],"daimon":[{"n":1,"pts":45,"pages":[2,14],"min":20,"items":[{"slots":["1"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["3"],"ans":["1"],"pts":2,"sec":"1"},{"slots":["4"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["5"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["6"],"ans":["4"],"pts":7,"sec":"2"},{"slots":["7"],"ans":["3"],"pts":7,"sec":"3"},{"slots":["8"],"ans":["1"],"pts":7,"sec":"4"},{"slots":["9"],"ans":["4"],"pts":7,"sec":"5"},{"slots":["10"],"ans":["1"],"pts":3,"sec":"6"},{"slots":["11"],"ans":["3"],"pts":4,"sec":"6"}]},{"n":2,"pts":45,"pages":[15,26],"min":20,"items":[{"slots":["12"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["13"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["4"],"pts":5,"sec":"2"},{"slots":["15"],"ans":["1"],"pts":6,"sec":"3"},{"slots":["16"],"ans":["4"],"pts":6,"sec":"4"},{"slots":["17"],"ans":["2"],"pts":6,"sec":"5"},{"slots":["18"],"ans":["4"],"pts":6,"sec":"6"},{"slots":["19","20"],"ans":["1","3"],"pts":10,"sec":"7","unordered":true,"each":5}]},{"n":3,"pts":20,"pages":[27,33],"min":10,"items":[{"slots":["21","22"],"ans":["1","4"],"pts":8,"sec":"1","unordered":true,"each":4},{"slots":["23"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["24"],"ans":["2"],"pts":4,"sec":"3"},{"slots":["25"],"ans":["4"],"pts":4,"sec":"4"}]},{"n":4,"pts":45,"pages":[35,42],"min":17,"items":[{"slots":["26"],"ans":["2"],"pts":5,"sec":"1"},{"slots":["27"],"ans":["1"],"pts":5,"sec":"1"},{"slots":["28"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["29"],"ans":["4"],"pts":7,"sec":"2"},{"slots":["30"],"ans":["3"],"pts":7,"sec":"3"},{"slots":["31"],"ans":["3"],"pts":8,"sec":"4"},{"slots":["32"],"ans":["3"],"pts":8,"sec":"4"}]},{"n":5,"pts":45,"pages":[43,48],"min":16,"items":[{"slots":["33"],"ans":["4"],"pts":4,"sec":"1"},{"slots":["34"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["35"],"ans":["1"],"pts":4,"sec":"2"},{"slots":["36"],"ans":["2"],"pts":5,"sec":"3"},{"slots":["37"],"ans":["5"],"pts":7,"sec":"4"},{"slots":["38"],"ans":["1"],"pts":7,"sec":"5"},{"slots":["39"],"ans":["2"],"pts":6,"sec":"6"},{"slots":["40"],"ans":["3"],"pts":8,"sec":"7"}]}]},{"id":"kosei","name":"公共、政治・経済","short":"公共政経","minutes":60,"kind":"jp","q":"2026t/kosei_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[56,41,516,681],[58,41,463,681],[81,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,463,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[53,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681]],"daimon":[{"n":1,"pts":12,"pages":[1,5],"min":6,"items":[{"slots":["1"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["5"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":2,"pts":13,"pages":[6,10],"min":8,"items":[{"slots":["5"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["6"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["7"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["8"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":3,"pts":19,"pages":[11,16],"min":9,"items":[{"slots":["9"],"ans":["5"],"pts":3,"sec":"1"},{"slots":["10"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["11"],"ans":["7"],"pts":3,"sec":"3"},{"slots":["12"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["13"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["14"],"ans":["2"],"pts":4,"sec":"6"}]},{"n":4,"pts":18,"pages":[17,23],"min":11,"items":[{"slots":["15"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["16"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["17"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["18"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["19"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["20"],"ans":["2"],"pts":3,"sec":"6"}]},{"n":5,"pts":19,"pages":[24,30],"min":9,"items":[{"slots":["21"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["23"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["24"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["25"],"ans":["2"],"pts":3,"sec":"5"},{"slots":["26"],"ans":["4"],"pts":3,"sec":"6"}]},{"n":6,"pts":19,"pages":[31,38],"min":11,"items":[{"slots":["27"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["6"],"pts":3,"sec":"2"},{"slots":["29"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["30"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["31"],"ans":["6"],"pts":4,"sec":"5"},{"slots":["32"],"ans":["1"],"pts":3,"sec":"6"}]}]},{"id":"er","name":"英語リーディング","short":"英R","minutes":80,"kind":"en","q":"2026t/er_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[56,69,462,681],[58,67,462,681],[68,66,462,681],[56,69,462,681],[68,66,462,681],[56,69,462,681],[66,67,462,681],[68,70,462,681],[56,69,462,681],[58,70,462,681],[58,70,462,681],[68,66,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,69,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,66,462,681],[68,70,462,681],[56,69,462,681],[68,70,462,681],[58,70,462,681],[58,70,462,681],[68,80,462,681],[68,69,462,681],[68,70,462,681]],"daimon":[{"n":1,"pts":6,"pages":[1,2],"min":4,"items":[{"slots":["1"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":2,"sec":"2"},{"slots":["3"],"ans":["3"],"pts":2,"sec":"3"}]},{"n":2,"pts":12,"pages":[3,5],"min":7,"items":[{"slots":["4"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["5"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["6"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["7"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":3,"pts":9,"pages":[6,7],"min":6,"items":[{"slots":["8"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["9"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["10","11","12","13"],"ans":["1","5","4","3"],"pts":3,"sec":"3"}]},{"n":4,"pts":12,"pages":[8,10],"min":8,"items":[{"slots":["14"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["15"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["16"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":5,"pts":16,"pages":[11,15],"min":11,"items":[{"slots":["18","19"],"ans":["1","5"],"pts":4,"sec":"1","unordered":true,"each":2},{"slots":["20"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["21"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["22"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["23"],"ans":["4"],"pts":3,"sec":"5"}]},{"n":6,"pts":12,"pages":[16,19],"min":10,"items":[{"slots":["24"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["25","26","27","28"],"ans":["5","2","1","3"],"pts":3,"sec":"2"},{"slots":["29","30"],"ans":["1","5"],"pts":3,"sec":"3","unordered":true},{"slots":["31"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":7,"pts":16,"pages":[20,24],"min":13,"items":[{"slots":["32"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["33"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["34","35"],"ans":["3","4"],"pts":4,"sec":"3","unordered":true},{"slots":["36"],"ans":["6"],"pts":3,"sec":"4"},{"slots":["37"],"ans":["1"],"pts":3,"sec":"5"}]},{"n":8,"pts":17,"pages":[25,31],"min":15,"items":[{"slots":["38"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["39"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["40","41","42"],"ans":["1","4","2"],"pts":4,"sec":"3","unordered":true},{"slots":["43"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["44"],"ans":["3"],"pts":4,"sec":"5"}]}]},{"id":"el","name":"英語リスニング","short":"英L","minutes":30,"kind":"listen","q":"2026t/el_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[60,70,462,681],[68,66,503,681],[68,66,462,681],[68,66,462,681],[56,69,462,681],[63,66,462,681],[68,66,462,681],[56,69,462,681],[68,71,462,681],[31,69,474,681],[68,71,462,681],[60,70,462,681],[56,69,462,681],[58,66,462,681],[58,69,462,681],[63,69,462,681],[88,70,462,681],[56,69,462,681],[60,70,462,681],[58,65,463,681]],"daimon":[{"n":1,"pts":28,"pages":[1,6],"min":5,"items":[{"slots":["1"],"ans":["4"],"pts":4,"sec":"A-1"},{"slots":["2"],"ans":["3"],"pts":4,"sec":"A-2"},{"slots":["3"],"ans":["2"],"pts":4,"sec":"A-3"},{"slots":["4"],"ans":["4"],"pts":4,"sec":"A-4"},{"slots":["5"],"ans":["3"],"pts":3,"sec":"B-5"},{"slots":["6"],"ans":["1"],"pts":3,"sec":"B-6"},{"slots":["7"],"ans":["1"],"pts":3,"sec":"B-7"},{"slots":["8"],"ans":["2"],"pts":3,"sec":"B-8"}],"script":[2,2],"audio":[0.0,276.4]},{"n":2,"pts":12,"pages":[7,9],"min":3,"items":[{"slots":["9"],"ans":["2"],"pts":4,"sec":"9"},{"slots":["10"],"ans":["2"],"pts":4,"sec":"10"},{"slots":["11"],"ans":["2"],"pts":4,"sec":"11"}],"script":[2,4],"audio":[276.4,463.5]},{"n":3,"pts":18,"pages":[10,11],"min":4,"items":[{"slots":["12"],"ans":["3"],"pts":3,"sec":"12"},{"slots":["13"],"ans":["1"],"pts":3,"sec":"13"},{"slots":["14"],"ans":["4"],"pts":3,"sec":"14"},{"slots":["15"],"ans":["1"],"pts":3,"sec":"15"},{"slots":["16"],"ans":["4"],"pts":3,"sec":"16"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"17"}],"script":[4,6],"audio":[463.5,693.7]},{"n":4,"pts":12,"pages":[12,14],"min":5,"items":[{"slots":["18","19","20","21"],"ans":["4","2","5","1"],"pts":4,"sec":"A-18"},{"slots":["22"],"ans":["2"],"pts":1,"sec":"A-22"},{"slots":["23"],"ans":["5"],"pts":1,"sec":"A-23"},{"slots":["24"],"ans":["6"],"pts":1,"sec":"A-24"},{"slots":["25"],"ans":["3"],"pts":1,"sec":"A-25"},{"slots":["26"],"ans":["1"],"pts":4,"sec":"B-26"}],"script":[6,8],"audio":[693.7,1014.1]},{"n":5,"pts":16,"pages":[15,19],"min":7,"items":[{"slots":["27"],"ans":["4"],"pts":3,"sec":"27"},{"slots":["28","29"],"ans":["6","4"],"pts":2,"sec":"28"},{"slots":["30","31"],"ans":["5","2"],"pts":2,"sec":"30"},{"slots":["32"],"ans":["3"],"pts":4,"sec":"32"},{"slots":["33"],"ans":["1"],"pts":5,"sec":"33"}],"script":[8,10],"audio":[1014.1,1417.0]},{"n":6,"pts":14,"pages":[20,22],"min":6,"items":[{"slots":["34"],"ans":["1"],"pts":3,"sec":"A-34"},{"slots":["35"],"ans":["3"],"pts":3,"sec":"A-35"},{"slots":["36"],"ans":["3"],"pts":4,"sec":"B-36"},{"slots":["37"],"ans":["3"],"pts":4,"sec":"B-37"}],"script":[10,11],"audio":[1417.0,1752.9]}],"script":"2026t/el_script.pdf","scrop":[[44,50,551,824],[44,50,552,824],[44,47,552,824],[44,47,552,824],[44,45,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824]],"audio":"2026t/el_audio.mp3"},{"id":"m1a","name":"数学Ⅰ・A","short":"数ⅠA","minutes":70,"kind":"math","q":"2026t/m1a_q.pdf","crop":[[56,78,462,703],[88,41,462,703],[58,41,462,703],[108,41,462,703],[58,41,462,703],[88,41,462,703],[56,41,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[98,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,463,703],[78,41,462,703],[58,41,462,703]],"daimon":[{"n":1,"pts":30,"pages":[1,6],"min":18,"items":[{"slots":["ア","イ","ウ","エ"],"ans":["3","1","2","1"],"pts":3},{"slots":["オ"],"ans":["3"],"pts":3},{"slots":["カ","キ","ク"],"ans":["2","0","2"],"pts":2},{"slots":["ケ","コ"],"ans":["3","2"],"pts":2},{"slots":["サ","シ"],"ans":["7","9"],"pts":3},{"slots":["ス","セ","ソ"],"ans":["4","2","9"],"pts":2},{"slots":["タ","チ","ツ"],"ans":["1","0","2"],"pts":2},{"slots":["テ","ト"],"ans":["1","0"],"pts":2},{"slots":["ナ"],"ans":["7"],"pts":2},{"slots":["ニ"],"ans":["6"],"pts":2},{"slots":["ヌ"],"ans":["4"],"pts":3},{"slots":["ネ","ノ"],"ans":["4","6"],"pts":4}]},{"n":2,"pts":30,"pages":[7,17],"min":22,"items":[{"slots":["ア","イ","ウ","エ","オ"],"ans":["-","2","3","6","0"],"pts":2},{"slots":["カ"],"ans":["5"],"pts":2},{"slots":["キ","ク","ケ"],"ans":["9","0","3"],"pts":3},{"slots":["コ"],"ans":["6"],"pts":2},{"slots":["サ","シ"],"ans":["4","4"],"pts":3},{"slots":["ス","セ"],"ans":["8","0"],"pts":3},{"slots":["ソ","タ","チ"],"ans":["1","5","1"],"pts":3},{"slots":["ツ","テ"],"ans":["4","3"],"pts":2},{"slots":["ト","ナ","ニ"],"ans":["1","1","7"],"pts":2},{"slots":["ヌ"],"ans":["4"],"pts":2},{"slots":["ネ"],"ans":["5"],"pts":3},{"slots":["ノ"],"ans":["6"],"pts":3}]},{"n":3,"pts":20,"pages":[18,22],"min":13,"items":[{"slots":["ア","イ"],"ans":["1","3"],"pts":3},{"slots":["ウ"],"ans":["7"],"pts":3},{"slots":["エ","オ","カ"],"ans":["9","0","1"],"pts":3},{"slots":["キ","ク"],"ans":["2","1"],"pts":2},{"slots":["ケ","コ","サ"],"ans":["4","2","3"],"pts":2},{"slots":["シ"],"ans":["1"],"pts":3},{"slots":["ス"],"ans":["5"],"pts":4}]},{"n":4,"pts":20,"pages":[23,27],"min":12,"items":[{"slots":["ア","イ","ウ"],"ans":["5","1","8"],"pts":2},{"slots":["エ","オ","カ"],"ans":["1","0","3"],"pts":2},{"slots":["キ"],"ans":["2"],"pts":2},{"slots":["ク","ケ"],"ans":["5","9"],"pts":2},{"slots":["コ","サ","シ","ス","セ"],"ans":["5","9","7","1","8"],"pts":3},{"slots":["ソ","タ","チ"],"ans":["0","0","0"],"pts":3},{"slots":["ツ","テ","ト"],"ans":["5","1","8"],"pts":3},{"slots":["ナ"],"ans":["1"],"pts":3}]}]},{"id":"m2bc","name":"数学Ⅱ・B・C","short":"数ⅡBC","minutes":70,"kind":"math","q":"2026t/m2bc_q.pdf","crop":[[127,92,462,703],[56,41,462,703],[68,66,462,703],[68,71,462,703],[78,71,462,703],[56,69,462,703],[78,68,462,703],[68,71,462,703],[68,62,462,703],[56,69,463,703],[78,69,462,703],[68,68,462,703],[88,66,462,703],[78,68,462,703],[88,69,462,703],[56,42,462,703],[88,71,463,703],[68,71,462,703],[68,68,463,703],[78,69,462,703],[56,42,462,703],[68,68,462,703],[68,70,462,703],[78,68,462,703],[68,71,462,703],[78,69,462,703],[58,71,462,703],[56,42,462,703],[68,64,462,703],[68,64,462,703],[78,56,462,703],[56,42,462,703],[68,71,462,703],[78,68,462,703],[88,70,462,703],[68,71,462,703],[78,70,462,703]],"daimon":[{"n":1,"pts":15,"pages":[2,5],"min":9,"items":[{"slots":["ア","イ","ウ"],"ans":["2","2","3"],"pts":2},{"slots":["エ"],"ans":["3"],"pts":1},{"slots":["オ"],"ans":["5"],"pts":2},{"slots":["カ","キ","ク"],"ans":["4","-","2"],"pts":2},{"slots":["ケ","コ","サ","シ"],"ans":["1","2","6","8"],"pts":2},{"slots":["ス","セ"],"ans":["3","6"],"pts":2},{"slots":["ソ"],"ans":["2"],"pts":2},{"slots":["タ","チ"],"ans":["2","2"],"pts":2}]},{"n":2,"pts":15,"pages":[6,9],"min":9,"items":[{"slots":["ア"],"ans":["4"],"pts":1},{"slots":["イ"],"ans":["5"],"pts":1},{"slots":["ウ","エ"],"ans":["0","1"],"pts":2},{"slots":["オ","カ"],"ans":["1","3"],"pts":2},{"slots":["キ","ク"],"ans":["0","4"],"pts":2},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["5"],"pts":2},{"slots":["サ","シ"],"ans":["5","7"],"pts":3}]},{"n":3,"pts":22,"pages":[10,15],"min":13,"items":[{"slots":["ア"],"ans":["3"],"pts":2},{"slots":["イ","ウ"],"ans":["1","2"],"pts":2},{"slots":["エ","オ"],"ans":["2","1"],"pts":2},{"slots":["カ","キ"],"ans":["9","2"],"pts":2},{"slots":["ク","ケ"],"ans":["3","0"],"pts":3},{"slots":["コ","サ","シ"],"ans":["2","7","4"],"pts":2},{"slots":["ス","セ","ソ"],"ans":["-","3","3"],"pts":2},{"slots":["タ","チ","ツ"],"ans":["1","0","5"],"pts":2},{"slots":["テ"],"ans":["4"],"pts":2},{"slots":["ト"],"ans":["5"],"pts":3}]},{"n":4,"pts":16,"pages":[16,20],"min":10,"items":[{"slots":["ア","イ","ウ"],"ans":["5","1","3"],"pts":3},{"slots":["エ"],"ans":["0"],"pts":3},{"slots":["オ","カ","キ"],"ans":["6","5","5"],"pts":3},{"slots":["ク","ケ"],"ans":["3","5"],"pts":3},{"slots":["コ","サ","シ","ス"],"ans":["1","1","3","1"],"pts":4}],"choice":"選択（第4〜7問から3問）"},{"n":5,"pts":16,"pages":[21,27],"min":15,"items":[{"slots":["ア","イ","ウ","エ"],"ans":["4","0","0","2"],"pts":2},{"slots":["オ"],"ans":["1"],"pts":2},{"slots":["カ"],"ans":["1"],"pts":2},{"slots":["キ"],"ans":["2"],"pts":2},{"slots":["ク","ケ"],"ans":["2","3"],"pts":2},{"slots":["コ"],"ans":["4"],"pts":2},{"slots":["サ"],"ans":["1"],"pts":2},{"slots":["シ","ス"],"ans":["3","4"],"pts":2}],"choice":"選択（第4〜7問から3問）"},{"n":6,"pts":16,"pages":[28,31],"min":9,"items":[{"slots":["ア","イ"],"ans":["2","3"],"pts":1},{"slots":["ウ","エ"],"ans":["3","2"],"pts":2},{"slots":["オ","カ"],"ans":["2","3"],"pts":2},{"slots":["キ","ク"],"ans":["4","3"],"pts":1},{"slots":["ケ","コ","サ","シ","ス","セ"],"ans":["1","9","9","4","6","9"],"pts":3},{"slots":["ソ","タ","チ","ツ","テ"],"ans":["1","0","1","1","6"],"pts":2},{"slots":["ト","ナ","ニ"],"ans":["1","5","3"],"pts":2},{"slots":["ヌ"],"ans":["0"],"pts":3}],"choice":"選択（第4〜7問から3問）"},{"n":7,"pts":16,"pages":[32,37],"min":10,"items":[{"slots":["ア","イ"],"ans":["5","4"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["8","7","4"],"pts":2},{"slots":["カ"],"ans":["6"],"pts":2},{"slots":["キ"],"ans":["3"],"pts":3},{"slots":["ク","ケ","コ"],"ans":["3","0","3"],"pts":1,"unordered":["ケ","コ"]},{"slots":["サ","シ","ス"],"ans":["1","2","5"],"pts":1,"unordered":["シ","ス"]},{"slots":["セ"],"ans":["4"],"pts":2},{"slots":["ソ","タ","チ"],"ans":["2","5","1"],"pts":1,"unordered":["ソ","タ"]},{"slots":["ツ"],"ans":["5"],"pts":2}],"choice":"選択（第4〜7問から3問）"}]},{"id":"phy","name":"物理","short":"物理","minutes":60,"kind":"sci","q":"2026t/phy_q.pdf","crop":[[56,76,462,681],[88,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[78,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,462,681],[118,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[57,41,516,681],[58,41,462,681],[68,41,516,681]],"daimon":[{"n":1,"pts":25,"pages":[1,6],"min":14,"items":[{"slots":["1"],"ans":["5"],"pts":5,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":5,"sec":"2"},{"slots":["3"],"ans":["3"],"pts":5,"sec":"3"},{"slots":["4"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["5"],"ans":["5"],"pts":5,"sec":"5"}]},{"n":2,"pts":25,"pages":[7,12],"min":14,"items":[{"slots":["6"],"ans":["6"],"pts":5,"sec":"A-1"},{"slots":["7"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["8"],"ans":["5"],"pts":4,"sec":"A-3"},{"slots":["9"],"ans":["1"],"pts":4,"sec":"B-4"},{"slots":["10"],"ans":["3"],"pts":4,"sec":"B-5"},{"slots":["11"],"ans":["2"],"pts":4,"sec":"B-6"}]},{"n":3,"pts":25,"pages":[13,16],"min":13,"items":[{"slots":["12"],"ans":["5"],"pts":5,"sec":"1"},{"slots":["13"],"ans":["7"],"pts":4,"sec":"2"},{"slots":["14"],"ans":["4"],"pts":4,"sec":"3"},{"slots":["15"],"ans":["3"],"pts":4,"sec":"4"},{"slots":["16"],"ans":["6"],"pts":4,"sec":"5"},{"slots":["17"],"ans":["1"],"pts":4,"sec":"6"}]},{"n":4,"pts":25,"pages":[17,22],"min":14,"items":[{"slots":["18"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["19"],"ans":["1"],"pts":5,"sec":"2"},{"slots":["20"],"ans":["6"],"pts":5,"sec":"3"},{"slots":["21"],"ans":["4"],"pts":5,"sec":"4"},{"slots":["22"],"ans":["4"],"pts":5,"sec":"5"}]}]},{"id":"chem","name":"化学","short":"化学","minutes":60,"kind":"sci","q":"2026t/chem_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[58,41,462,681],[88,41,516,681],[57,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,463,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,7],"min":11,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["5"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["5"],"ans":["1"],"pts":4,"sec":"5"},{"slots":["6"],"ans":["3"],"pts":4,"sec":"5"}]},{"n":2,"pts":20,"pages":[8,12],"min":11,"items":[{"slots":["7"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["8"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["9"],"ans":["2"],"pts":4,"sec":"3"},{"slots":["10"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["11"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["12"],"ans":["2"],"pts":4,"sec":"4"}]},{"n":3,"pts":20,"pages":[13,16],"min":11,"items":[{"slots":["13"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["15"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["16"],"ans":["4"],"pts":4,"sec":"4"},{"slots":["17"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["18"],"ans":["8"],"pts":4,"sec":"4"}]},{"n":4,"pts":20,"pages":[17,22],"min":11,"items":[{"slots":["19"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["20"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["21"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["22"],"ans":["1"],"pts":2,"sec":"3"},{"slots":["23"],"ans":["5"],"pts":2,"sec":"3"},{"slots":["24"],"ans":["2"],"pts":2,"sec":"3"},{"slots":["25"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["26"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":5,"pts":20,"pages":[23,27],"min":11,"items":[{"slots":["27"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["29"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["30"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["31"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["32"],"ans":["5"],"pts":4,"sec":"4"}]}]},{"id":"bio","name":"生物","short":"生物","minutes":60,"kind":"sci","q":"2026t/bio_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[57,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[58,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,463,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[98,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,463,681],[118,41,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,6],"min":11,"items":[{"slots":["1"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["7"],"pts":4,"sec":"2"},{"slots":["3"],"ans":["5"],"pts":4,"sec":"3"},{"slots":["4"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["5"],"ans":["5"],"pts":4,"sec":"5"}]},{"n":2,"pts":20,"pages":[7,12],"min":11,"items":[{"slots":["6"],"ans":["4"],"pts":4,"sec":"1"},{"slots":["7"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["8"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["9"],"ans":["4"],"pts":5,"sec":"3"},{"slots":["10"],"ans":["4"],"pts":4,"sec":"4"}]},{"n":3,"pts":20,"pages":[13,16],"min":11,"items":[{"slots":["11","12"],"ans":["1","4"],"pts":6,"sec":"1","unordered":true,"each":3},{"slots":["13"],"ans":["4"],"pts":5,"sec":"2"},{"slots":["14"],"ans":["5"],"pts":5,"sec":"3"},{"slots":["15"],"ans":["3"],"pts":4,"sec":"4"}]},{"n":4,"pts":20,"pages":[17,22],"min":11,"items":[{"slots":["16"],"ans":["4"],"pts":4,"sec":"1"},{"slots":["17"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["18"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["19"],"ans":["5"],"pts":4,"sec":"3"},{"slots":["20"],"ans":["5"],"pts":5,"sec":"3"}]},{"n":5,"pts":20,"pages":[23,29],"min":11,"items":[{"slots":["21"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["22"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["23"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["24"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["25"],"ans":["5"],"pts":4,"sec":"3"}]}]},{"id":"info","name":"情報Ⅰ","short":"情報","minutes":60,"kind":"info","q":"2026t/info_q.pdf","crop":[[56,78,462,681],[88,70,462,681],[68,66,462,681],[88,71,462,681],[68,71,462,681],[88,66,462,681],[68,71,462,681],[88,70,462,681],[56,69,462,681],[78,70,462,681],[78,66,462,681],[68,71,462,681],[78,70,462,681],[78,71,462,681],[78,66,462,681],[54,71,463,681],[78,70,462,681],[9,70,509,681],[78,70,462,681],[78,71,462,681],[56,69,462,681],[83,70,462,681],[68,66,462,681],[88,69,462,681],[68,66,462,681],[88,68,462,681],[56,69,462,681],[88,66,462,681],[68,70,463,681],[88,71,462,681],[68,66,462,681],[88,71,462,681],[60,66,462,681],[88,66,462,681],[68,66,462,681],[88,66,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,8],"min":12,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ"],"ans":["2"],"pts":2},{"slots":["ウ"],"ans":["1"],"pts":2},{"slots":["エ"],"ans":["5"],"pts":2},{"slots":["オ"],"ans":["1"],"pts":1},{"slots":["カ"],"ans":["2"],"pts":1},{"slots":["キ","ク"],"ans":["0","2"],"pts":2,"unordered":true},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["1"],"pts":2},{"slots":["サ"],"ans":["0"],"pts":2},{"slots":["シ"],"ans":["2"],"pts":2}]},{"n":2,"pts":30,"pages":[9,20],"min":17,"items":[{"slots":["ア"],"ans":["3"],"pts":2},{"slots":["イ"],"ans":["1"],"pts":2},{"slots":["ウ"],"ans":["4"],"pts":1},{"slots":["エ"],"ans":["2"],"pts":1},{"slots":["オ"],"ans":["a"],"pts":1},{"slots":["カ"],"ans":["5"],"pts":1},{"slots":["キ"],"ans":["1"],"pts":2},{"slots":["ク"],"ans":["3"],"pts":2},{"slots":["ケ"],"ans":["4"],"pts":3},{"slots":["コ"],"ans":["3"],"pts":2},{"slots":["サ","シ"],"ans":["0","5"],"pts":2},{"slots":["ス"],"ans":["6"],"pts":2},{"slots":["セ","ソ","タ"],"ans":["0","4","0"],"pts":3},{"slots":["チ"],"ans":["1"],"pts":2},{"slots":["ツ"],"ans":["3"],"pts":2},{"slots":["テ"],"ans":["6"],"pts":2}]},{"n":3,"pts":25,"pages":[21,26],"min":13,"items":[{"slots":["ア"],"ans":["1"],"pts":1},{"slots":["イ"],"ans":["1"],"pts":1},{"slots":["ウ"],"ans":["6"],"pts":2},{"slots":["エ","オ"],"ans":["1","0"],"pts":1},{"slots":["カ"],"ans":["5"],"pts":2},{"slots":["キ"],"ans":["4"],"pts":3},{"slots":["ク"],"ans":["8"],"pts":2},{"slots":["ケ"],"ans":["4"],"pts":3},{"slots":["コ","サ"],"ans":["0","1"],"pts":4},{"slots":["シ"],"ans":["3"],"pts":3},{"slots":["ス"],"ans":["3"],"pts":3}]},{"n":4,"pts":25,"pages":[27,36],"min":13,"items":[{"slots":["ア"],"ans":["1"],"pts":3},{"slots":["イ"],"ans":["0"],"pts":2},{"slots":["ウ"],"ans":["3"],"pts":2},{"slots":["エ"],"ans":["6"],"pts":3},{"slots":["オ"],"ans":["3"],"pts":3},{"slots":["カ","キ"],"ans":["1","1"],"pts":1},{"slots":["ク","ケ"],"ans":["1","1"],"pts":2},{"slots":["コ"],"ans":["2"],"pts":3},{"slots":["サ"],"ans":["2"],"pts":3},{"slots":["シ"],"ans":["1"],"pts":3}]}]}]},{"id":"2025h","year":2025,"kind":"本試験","name":"2025年 本試験","subjects":[{"id":"kokugo","name":"国語","short":"国語","minutes":90,"kind":"jp","q":"2025h/kokugo_q.pdf","crop":[[228,97,467,686],[53,64,468,686],[0,75,467,686],[53,71,467,686],[0,75,467,686],[228,81,467,686],[0,75,467,686],[228,76,467,686],[0,75,467,686],[153,76,467,686],[0,75,467,686],[133,76,467,686],[53,55,468,686],[0,56,467,686],[53,56,467,686],[0,56,467,686],[166,56,468,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[133,76,467,686],[0,76,468,686],[213,76,467,686],[0,76,467,686],[53,64,467,686],[0,64,467,686],[53,64,467,686],[0,76,467,686],[228,76,467,686],[0,74,467,686],[213,95,467,686],[0,95,467,686],[53,64,468,686],[0,71,467,686],[228,76,467,686],[0,76,467,686],[53,76,468,686],[0,76,467,686],[228,95,468,686],[0,95,468,686],[228,95,468,686],[53,64,468,686],[0,71,467,686],[113,76,467,686],[0,76,468,686],[228,76,467,686],[0,76,467,686],[153,76,467,686]],"daimon":[{"n":1,"pts":45,"pages":[2,12],"min":20,"items":[{"slots":["1"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["3"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["4"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["5"],"ans":["1"],"pts":2,"sec":"1"},{"slots":["6"],"ans":["4"],"pts":7,"sec":"2"},{"slots":["7"],"ans":["3"],"pts":7,"sec":"3"},{"slots":["8"],"ans":["2"],"pts":7,"sec":"4"},{"slots":["9"],"ans":["2"],"pts":7,"sec":"5"},{"slots":["10"],"ans":["2"],"pts":7,"sec":"6"}]},{"n":2,"pts":45,"pages":[13,24],"min":20,"items":[{"slots":["11"],"ans":["1"],"pts":6,"sec":"1"},{"slots":["12"],"ans":["4"],"pts":6,"sec":"2"},{"slots":["13"],"ans":["3"],"pts":6,"sec":"3"},{"slots":["14"],"ans":["4"],"pts":7,"sec":"4"},{"slots":["15"],"ans":["1"],"pts":7,"sec":"5"},{"slots":["16"],"ans":["1"],"pts":6,"sec":"6"},{"slots":["17"],"ans":["4"],"pts":7,"sec":"7"}]},{"n":3,"pts":20,"pages":[25,32],"min":10,"items":[{"slots":["18"],"ans":["2"],"pts":4,"sec":"1"},{"slots":["19"],"ans":["4"],"pts":5,"sec":"2"},{"slots":["20"],"ans":["4"],"pts":5,"sec":"3"},{"slots":["21"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["22"],"ans":["5"],"pts":3,"sec":"3"}]},{"n":4,"pts":45,"pages":[33,41],"min":17,"items":[{"slots":["23"],"ans":["2"],"pts":5,"sec":"1"},{"slots":["24"],"ans":["1"],"pts":5,"sec":"1"},{"slots":["25"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["26"],"ans":["2"],"pts":7,"sec":"2"},{"slots":["27"],"ans":["4"],"pts":7,"sec":"3"},{"slots":["28"],"ans":["2"],"pts":8,"sec":"3"},{"slots":["29"],"ans":["4"],"pts":8,"sec":"3"}]},{"n":5,"pts":45,"pages":[42,48],"min":16,"items":[{"slots":["30"],"ans":["3"],"pts":4,"sec":"1"},{"slots":["31"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["32"],"ans":["4"],"pts":4,"sec":"1"},{"slots":["33"],"ans":["4"],"pts":7,"sec":"2"},{"slots":["34"],"ans":["2"],"pts":6,"sec":"3"},{"slots":["35"],"ans":["2"],"pts":6,"sec":"4"},{"slots":["36"],"ans":["4"],"pts":3,"sec":"5"},{"slots":["37"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["38"],"ans":["4"],"pts":8,"sec":"6"}]}]},{"id":"kosei","name":"公共、政治・経済","short":"公共政経","minutes":60,"kind":"jp","q":"2025h/kosei_q.pdf","crop":[[56,76,462,681],[53,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,463,681],[56,41,516,681],[53,41,463,681],[88,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[68,41,516,681],[53,41,462,681],[81,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681],[58,41,462,681],[81,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681]],"daimon":[{"n":1,"pts":12,"pages":[1,5],"min":7,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":2,"pts":13,"pages":[6,10],"min":8,"items":[{"slots":["5"],"ans":["5"],"pts":3,"sec":"1"},{"slots":["6"],"ans":["6"],"pts":4,"sec":"2"},{"slots":["7"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["8"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":3,"pts":18,"pages":[11,16],"min":9,"items":[{"slots":["9"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["10"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["11"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["12"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["13"],"ans":["1"],"pts":3,"sec":"5"},{"slots":["14"],"ans":["3"],"pts":3,"sec":"6"}]},{"n":4,"pts":19,"pages":[17,24],"min":11,"items":[{"slots":["15"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["16"],"ans":["8"],"pts":4,"sec":"2"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["18"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["19"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["20"],"ans":["3"],"pts":3,"sec":"6"}]},{"n":5,"pts":19,"pages":[25,32],"min":10,"items":[{"slots":["21"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["23"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["24"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["25"],"ans":["4"],"pts":3,"sec":"5"},{"slots":["26"],"ans":["6"],"pts":4,"sec":"6"}]},{"n":6,"pts":19,"pages":[33,40],"min":10,"items":[{"slots":["27"],"ans":["5"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["29"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["30"],"ans":["1"],"pts":4,"sec":"4"},{"slots":["31"],"ans":["4"],"pts":3,"sec":"5"},{"slots":["32"],"ans":["2"],"pts":3,"sec":"6"}]}]},{"id":"er","name":"英語リーディング","short":"英R","minutes":80,"kind":"en","q":"2025h/er_q.pdf","crop":[[56,76,462,681],[66,75,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[68,66,462,681],[56,69,462,681],[68,66,462,681],[56,69,462,681],[68,67,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,69,462,681],[68,70,462,681],[58,70,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,66,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,70,462,681],[68,66,462,681],[56,69,462,681],[68,75,462,681],[58,70,462,681],[58,70,462,681],[58,69,462,681],[68,70,462,681]],"daimon":[{"n":1,"pts":6,"pages":[1,3],"min":4,"items":[{"slots":["1"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":2,"sec":"2"},{"slots":["3"],"ans":["4"],"pts":2,"sec":"3"}]},{"n":2,"pts":12,"pages":[4,6],"min":7,"items":[{"slots":["4"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["5"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["6"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["7"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":3,"pts":9,"pages":[7,8],"min":6,"items":[{"slots":["8"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["9","10","11","12"],"ans":["5","4","3","1"],"pts":3,"sec":"2"},{"slots":["13"],"ans":["4"],"pts":3,"sec":"3"}]},{"n":4,"pts":12,"pages":[9,11],"min":8,"items":[{"slots":["14"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["15"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["16"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":5,"pts":16,"pages":[12,17],"min":11,"items":[{"slots":["18"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["19"],"ans":["6"],"pts":2,"sec":"2"},{"slots":["20"],"ans":["4"],"pts":2,"sec":"2"},{"slots":["21"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["22"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["23"],"ans":["4"],"pts":3,"sec":"5"}]},{"n":6,"pts":12,"pages":[18,21],"min":10,"items":[{"slots":["24","25","26","27"],"ans":["5","4","2","1"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["29"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["30","31"],"ans":["3","4"],"pts":3,"sec":"4","unordered":true}]},{"n":7,"pts":16,"pages":[22,26],"min":12,"items":[{"slots":["32"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["33"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["34","35"],"ans":["1","4"],"pts":4,"sec":"3","unordered":true},{"slots":["36"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["37"],"ans":["4"],"pts":3,"sec":"5"}]},{"n":8,"pts":17,"pages":[27,32],"min":15,"items":[{"slots":["38"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["39"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["40","41","42"],"ans":["3","4","2"],"pts":4,"sec":"3","unordered":true},{"slots":["43"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["44"],"ans":["1"],"pts":4,"sec":"5"}]}]},{"id":"el","name":"英語リスニング","short":"英L","minutes":30,"kind":"listen","q":"2025h/el_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[60,70,462,681],[68,66,462,681],[68,66,462,681],[68,66,462,681],[56,69,462,681],[63,66,462,681],[0,66,462,681],[56,69,462,681],[68,71,462,681],[56,69,462,681],[61,70,462,681],[60,70,462,681],[56,69,462,681],[58,66,462,681],[58,69,462,681],[63,69,462,681],[88,70,462,681],[56,69,462,681],[60,70,462,681],[68,65,463,681]],"daimon":[{"n":1,"pts":28,"pages":[1,6],"min":5,"items":[{"slots":["1"],"ans":["2"],"pts":4,"sec":"A-1"},{"slots":["2"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["3"],"ans":["2"],"pts":4,"sec":"A-3"},{"slots":["4"],"ans":["1"],"pts":4,"sec":"A-4"},{"slots":["5"],"ans":["1"],"pts":3,"sec":"B-5"},{"slots":["6"],"ans":["4"],"pts":3,"sec":"B-6"},{"slots":["7"],"ans":["1"],"pts":3,"sec":"B-7"},{"slots":["8"],"ans":["3"],"pts":3,"sec":"B-8"}],"script":[2,2],"audio":[0.0,280.9]},{"n":2,"pts":12,"pages":[7,9],"min":3,"items":[{"slots":["9"],"ans":["4"],"pts":4,"sec":"9"},{"slots":["10"],"ans":["3"],"pts":4,"sec":"10"},{"slots":["11"],"ans":["2"],"pts":4,"sec":"11"}],"script":[2,4],"audio":[280.9,457.4]},{"n":3,"pts":18,"pages":[10,11],"min":4,"items":[{"slots":["12"],"ans":["4"],"pts":3,"sec":"12"},{"slots":["13"],"ans":["3"],"pts":3,"sec":"13"},{"slots":["14"],"ans":["1"],"pts":3,"sec":"14"},{"slots":["15"],"ans":["3"],"pts":3,"sec":"15"},{"slots":["16"],"ans":["3"],"pts":3,"sec":"16"},{"slots":["17"],"ans":["2"],"pts":3,"sec":"17"}],"script":[4,6],"audio":[457.4,686.2]},{"n":4,"pts":12,"pages":[12,14],"min":6,"items":[{"slots":["18","19","20","21"],"ans":["4","3","1","2"],"pts":4,"sec":"A-18"},{"slots":["22"],"ans":["4"],"pts":1,"sec":"A-22"},{"slots":["23"],"ans":["2"],"pts":1,"sec":"A-23"},{"slots":["24"],"ans":["6"],"pts":1,"sec":"A-24"},{"slots":["25"],"ans":["5"],"pts":1,"sec":"A-25"},{"slots":["26"],"ans":["2"],"pts":4,"sec":"B-26"}],"script":[6,8],"audio":[686.2,1019.9]},{"n":5,"pts":16,"pages":[15,19],"min":6,"items":[{"slots":["27"],"ans":["2"],"pts":3,"sec":"27"},{"slots":["28","29"],"ans":["6","3"],"pts":2,"sec":"28"},{"slots":["30","31"],"ans":["1","5"],"pts":2,"sec":"30"},{"slots":["32"],"ans":["1"],"pts":4,"sec":"32"},{"slots":["33"],"ans":["4"],"pts":5,"sec":"33"}],"script":[8,10],"audio":[1019.9,1378.0]},{"n":6,"pts":14,"pages":[20,22],"min":6,"items":[{"slots":["34"],"ans":["4"],"pts":3,"sec":"A-34"},{"slots":["35"],"ans":["1"],"pts":3,"sec":"A-35"},{"slots":["36"],"ans":["3"],"pts":4,"sec":"B-36"},{"slots":["37"],"ans":["3"],"pts":4,"sec":"B-37"}],"script":[10,11],"audio":[1378.0,1749.6]}],"script":"2025h/el_script.pdf","scrop":[[44,50,551,824],[44,50,552,824],[44,47,552,824],[44,47,552,824],[44,45,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824]],"audio":"2025h/el_audio.mp3"},{"id":"m1a","name":"数学Ⅰ・A","short":"数ⅠA","minutes":70,"kind":"math","q":"2025h/m1a_q.pdf","crop":[[56,78,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[88,41,462,703],[56,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[58,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703]],"daimon":[{"n":1,"pts":30,"pages":[1,6],"min":17,"items":[{"slots":["ア","イ"],"ans":["2","8"],"pts":2},{"slots":["ウ","エ","オ","カ"],"ans":["2","5","3","2"],"pts":3},{"slots":["キ","ク"],"ans":["6","4"],"pts":2},{"slots":["ケ"],"ans":["1"],"pts":3},{"slots":["コ","サ"],"ans":["2","4"],"pts":2},{"slots":["シ"],"ans":["8"],"pts":2},{"slots":["ス","セ"],"ans":["1","0"],"pts":2},{"slots":["ソ"],"ans":["2"],"pts":3},{"slots":["タ","チ"],"ans":["2","2"],"pts":3},{"slots":["ツ","テ"],"ans":["1","1"],"pts":3},{"slots":["ト","ナ","ニ"],"ans":["1","4","4"],"pts":2},{"slots":["ヌ","ネ"],"ans":["1","4"],"pts":3}]},{"n":2,"pts":30,"pages":[7,19],"min":23,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ","ウ","エ","オ"],"ans":["4","5","8","5"],"pts":3},{"slots":["カ","キ"],"ans":["9","5"],"pts":2},{"slots":["ク","ケ","コ","サ"],"ans":["8","1","2","5"],"pts":3},{"slots":["シ"],"ans":["0"],"pts":1,"dep":["カ","キ","ク","ケ","コ","サ"]},{"slots":["ス","セ","ソ"],"ans":["1","4","0"],"pts":4},{"slots":["タ"],"ans":["0"],"pts":2},{"slots":["チ"],"ans":["4"],"pts":2},{"slots":["ツ"],"ans":["3"],"pts":2},{"slots":["テ"],"ans":["4"],"pts":3},{"slots":["ト"],"ans":["0"],"pts":2,"dep":["テ"]},{"slots":["ナ","ニ","ヌ","ネ"],"ans":["4","3","0","0"],"pts":4}]},{"n":3,"pts":20,"pages":[20,23],"min":12,"items":[{"slots":["ア","イ"],"ans":["2","3"],"pts":3},{"slots":["ウ"],"ans":["3"],"pts":3},{"slots":["エ","オ","カ"],"ans":["1","1","7"],"pts":2},{"slots":["キ","ク"],"ans":["5","4"],"pts":3},{"slots":["ケ"],"ans":["3"],"pts":3},{"slots":["コ","サ","シ","ス"],"ans":["1","5","1","2"],"pts":3},{"slots":["セ"],"ans":["4"],"pts":3}]},{"n":4,"pts":20,"pages":[24,27],"min":13,"items":[{"slots":["ア","イ","ウ"],"ans":["5","1","6"],"pts":3},{"slots":["エ","オ","カ","キ"],"ans":["1","1","1","6"],"pts":3},{"slots":["ク","ケ"],"ans":["5","8"],"pts":3},{"slots":["コ","サ","シ"],"ans":["4","5","0"],"pts":3},{"slots":["ス","セ"],"ans":["0","0"],"pts":1,"dep":["コ","サ","シ"]},{"slots":["ソ","タ","チ"],"ans":["4","2","5"],"pts":3},{"slots":["ツ","テ"],"ans":["1","1"],"pts":1,"dep":["ソ","タ","チ"]},{"slots":["ト","ナ","ニ"],"ans":["1","8","0"],"pts":3}]}]},{"id":"m2bc","name":"数学Ⅱ・B・C","short":"数ⅡBC","minutes":70,"kind":"math","q":"2025h/m2bc_q.pdf","crop":[[127,92,462,703],[56,41,471,703],[78,41,462,703],[58,41,462,703],[68,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[63,41,462,703],[56,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703],[56,41,466,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[56,41,466,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[56,41,466,703],[78,41,462,703],[58,41,462,703],[68,41,462,703],[56,41,466,703],[68,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703]],"daimon":[{"n":1,"pts":15,"pages":[2,5],"min":8,"items":[{"slots":["ア","イ","ウ"],"ans":["6","3","2"],"pts":2},{"slots":["エ"],"ans":["2"],"pts":3},{"slots":["オ","カ","キ","ク"],"ans":["2","5","1","8"],"pts":3},{"slots":["ケ","コ","サ","シ","ス"],"ans":["6","1","7","1","8"],"pts":3},{"slots":["セ"],"ans":["6"],"pts":1},{"slots":["ソ","タ","チ","ツ"],"ans":["1","1","1","8"],"pts":3}]},{"n":2,"pts":15,"pages":[6,11],"min":15,"items":[{"slots":["ア"],"ans":["3"],"pts":3},{"slots":["イ"],"ans":["1"],"pts":2},{"slots":["ウ","エ","オ","カ"],"ans":["0","4","0","2"],"pts":2},{"slots":["キ","ク","ケ"],"ans":["3","6","0"],"pts":2},{"slots":["コ"],"ans":["3"],"pts":3},{"slots":["サ","シ"],"ans":["1","6"],"pts":3}]},{"n":3,"pts":22,"pages":[12,15],"min":12,"items":[{"slots":["ア","イ"],"ans":["6","6"],"pts":2},{"slots":["ウ","エ"],"ans":["-","1"],"pts":2},{"slots":["オ","カ"],"ans":["2","3"],"pts":2},{"slots":["キ"],"ans":["0"],"pts":2},{"slots":["ク","ケ"],"ans":["-","1"],"pts":1},{"slots":["コ","サ"],"ans":["0","0"],"pts":1},{"slots":["シ","ス"],"ans":["0","1"],"pts":1},{"slots":["セ"],"ans":["3"],"pts":2},{"slots":["ソ","タ"],"ans":["3","0"],"pts":2},{"slots":["チ","ツ"],"ans":["2","0"],"pts":2},{"slots":["テ","ト"],"ans":["0","0"],"pts":2},{"slots":["ナ"],"ans":["2"],"pts":3}]},{"n":4,"pts":16,"pages":[16,20],"min":9,"items":[{"slots":["ア","イ"],"ans":["5","8"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["0","3","0"],"pts":2},{"slots":["カ","キ","ク"],"ans":["6","1","0"],"pts":3},{"slots":["ケ"],"ans":["7"],"pts":2},{"slots":["コ"],"ans":["1"],"pts":2},{"slots":["サ"],"ans":["7"],"pts":2},{"slots":["シ","ス","セ","ソ"],"ans":["3","-","3","2"],"pts":3}],"choice":"選択（第4〜7問から3問）"},{"n":5,"pts":16,"pages":[21,27],"min":13,"items":[{"slots":["ア","イ","ウ","エ"],"ans":["4","3","3","2"],"pts":2},{"slots":["オ"],"ans":["4"],"pts":2},{"slots":["カ"],"ans":["6"],"pts":1},{"slots":["キ"],"ans":["5"],"pts":2},{"slots":["ク","ケ","コ"],"ans":["3","8","5"],"pts":3},{"slots":["サ"],"ans":["0"],"pts":1},{"slots":["シ"],"ans":["5"],"pts":1},{"slots":["ス","セ","ソ","タ"],"ans":["0","3","5","9"],"pts":2},{"slots":["チ","ツ"],"ans":["1","0"],"pts":2,"dep":["ス","セ","ソ","タ"]}],"choice":"選択（第4〜7問から3問）"},{"n":6,"pts":16,"pages":[28,31],"min":9,"items":[{"slots":["ア"],"ans":["1"],"pts":1},{"slots":["イ"],"ans":["4"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["0","0","5"],"pts":3},{"slots":["カ","キ","ク","ケ","コ"],"ans":["3","5","3","1","0"],"pts":2},{"slots":["サ"],"ans":["2"],"pts":2},{"slots":["シ"],"ans":["0"],"pts":2},{"slots":["ス"],"ans":["3"],"pts":2},{"slots":["セ"],"ans":["4"],"pts":2}],"choice":"選択（第4〜7問から3問）"},{"n":7,"pts":16,"pages":[32,37],"min":9,"items":[{"slots":["ア","イ","ウ","エ"],"ans":["4","8","4","2"],"pts":2},{"slots":["オ"],"ans":["3"],"pts":2},{"slots":["カ"],"ans":["4"],"pts":2},{"slots":["キ","ク"],"ans":["2","0"],"pts":2},{"slots":["ケ"],"ans":["6"],"pts":2},{"slots":["コ"],"ans":["0"],"pts":2},{"slots":["サ"],"ans":["0"],"pts":2},{"slots":["シ"],"ans":["1"],"pts":2}],"choice":"選択（第4〜7問から3問）"}]},{"id":"phy","name":"物理","short":"物理","minutes":60,"kind":"sci","q":"2025h/phy_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,463,681],[68,41,516,681],[56,41,462,681],[63,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[56,41,462,681],[78,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681]],"daimon":[{"n":1,"pts":25,"pages":[1,6],"min":13,"items":[{"slots":["1"],"ans":["4"],"pts":5,"sec":"1"},{"slots":["2"],"ans":["9"],"pts":5,"sec":"2"},{"slots":["3"],"ans":["4"],"pts":5,"sec":"3"},{"slots":["4"],"ans":["2"],"pts":5,"sec":"4"},{"slots":["5"],"ans":["5"],"pts":5,"sec":"5"}]},{"n":2,"pts":25,"pages":[7,13],"min":13,"items":[{"slots":["6"],"ans":["2"],"pts":5,"sec":"1"},{"slots":["7"],"ans":["1"],"pts":5,"sec":"2"},{"slots":["8"],"ans":["5"],"pts":5,"sec":"3"},{"slots":["9"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["10"],"ans":["1"],"pts":5,"sec":"5"}]},{"n":3,"pts":25,"pages":[14,22],"min":15,"items":[{"slots":["11"],"ans":["8"],"pts":5,"sec":"A-1"},{"slots":["12"],"ans":["2"],"pts":4,"sec":"A-2"},{"slots":["13"],"ans":["8"],"pts":4,"sec":"A-3"},{"slots":["14"],"ans":["5"],"pts":4,"sec":"B-4"},{"slots":["15"],"ans":["2"],"pts":4,"sec":"B-5"},{"slots":["16"],"ans":["5"],"pts":4,"sec":"B-6"}]},{"n":4,"pts":25,"pages":[23,28],"min":13,"items":[{"slots":["17"],"ans":["6"],"pts":3,"sec":"1"},{"slots":["18"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["19"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["20"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["21"],"ans":["6"],"pts":4,"sec":"4"},{"slots":["22"],"ans":["7"],"pts":3,"sec":"5"},{"slots":["23"],"ans":["2"],"pts":3,"sec":"6"},{"slots":["24"],"ans":["4"],"pts":3,"sec":"7"}]}]},{"id":"chem","name":"化学","short":"化学","minutes":60,"kind":"sci","q":"2025h/chem_q.pdf","crop":[[68,92,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[98,41,516,681],[56,41,463,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[81,41,516,681],[56,41,462,681],[118,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,462,681],[56,41,462,681],[118,0,516,681],[58,41,462,681],[88,0,516,681],[58,41,462,681],[88,0,516,681],[58,41,462,681],[98,0,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[2,8],"min":11,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["5"],"pts":4,"sec":"3"},{"slots":["4"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["5"],"ans":["1"],"pts":3,"sec":"5"},{"slots":["6"],"ans":["1"],"pts":4,"sec":"5"}]},{"n":2,"pts":20,"pages":[9,14],"min":10,"items":[{"slots":["7"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["8"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["9"],"ans":["4"],"pts":4,"sec":"3"},{"slots":["10"],"ans":["5"],"pts":3,"sec":"4"},{"slots":["11"],"ans":["3"],"pts":4,"sec":"4"},{"slots":["12"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":3,"pts":20,"pages":[15,19],"min":11,"items":[{"slots":["13"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["15"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["16"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["17"],"ans":["5"],"pts":4,"sec":"4"},{"slots":["18","19","20"],"ans":["8","0","4"],"pts":4,"sec":"4"}]},{"n":4,"pts":20,"pages":[20,25],"min":11,"items":[{"slots":["21"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["23"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["24"],"ans":["5"],"pts":3,"sec":"4"},{"slots":["25"],"ans":["6"],"pts":1,"sec":"4"},{"slots":["26"],"ans":["1"],"pts":1,"sec":"4"},{"slots":["27"],"ans":["9"],"pts":1,"sec":"4"},{"slots":["28"],"ans":["3"],"pts":4,"sec":"4"}]},{"n":5,"pts":20,"pages":[26,34],"min":12,"items":[{"slots":["29"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["30"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["31"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["32"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["33"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["34"],"ans":["3"],"pts":3,"sec":"3"}]},{"n":6,"pts":20,"pages":[35,43],"min":12,"items":[{"slots":["35"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["36"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["37"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["38"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["39"],"ans":["6"],"pts":4,"sec":"3"},{"slots":["40"],"ans":["3"],"pts":3,"sec":"3"}],"skip":"旧課程の人だけが選ぶ問題（新課程は第1〜5問）"}]},{"id":"bio","name":"生物","short":"生物","minutes":60,"kind":"sci","q":"2025h/bio_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,463,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[88,41,516,681],[58,41,462,681],[71,41,516,681],[56,41,462,681],[118,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,463,681],[58,41,462,681],[78,41,516,681],[58,41,462,681],[118,41,516,681]],"daimon":[{"n":1,"pts":18,"pages":[1,4],"min":10,"items":[{"slots":["1"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["3"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["5"],"ans":["6"],"pts":4,"sec":"4"}]},{"n":2,"pts":20,"pages":[5,9],"min":11,"items":[{"slots":["6","7"],"ans":["1","6"],"pts":6,"sec":"1","unordered":true,"each":3},{"slots":["8"],"ans":["3"],"pts":4,"sec":"2"},{"slots":["9"],"ans":["4"],"pts":5,"sec":"3"},{"slots":["10"],"ans":["4"],"pts":5,"sec":"3"}]},{"n":3,"pts":20,"pages":[10,13],"min":11,"items":[{"slots":["11"],"ans":["3"],"pts":4,"sec":"1"},{"slots":["12"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["13"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["14","15"],"ans":["2","6"],"pts":8,"sec":"4","unordered":true,"each":4}]},{"n":4,"pts":18,"pages":[14,17],"min":10,"items":[{"slots":["16"],"ans":["5"],"pts":5,"sec":"1"},{"slots":["17"],"ans":["3"],"pts":5,"sec":"2"},{"slots":["18","19"],"ans":["1","4"],"pts":8,"sec":"3","unordered":true,"each":4}]},{"n":5,"pts":24,"pages":[18,26],"min":14,"items":[{"slots":["20"],"ans":["2"],"pts":4,"sec":"A-1"},{"slots":["21"],"ans":["2"],"pts":5,"sec":"A-2","partial":{"vals":"146","pts":2}},{"slots":["22"],"ans":["3"],"pts":4,"sec":"A-3"},{"slots":["23"],"ans":["4"],"pts":5,"sec":"B-4","partial":{"vals":"127","pts":2}},{"slots":["24"],"ans":["1"],"pts":3,"sec":"B-5"},{"slots":["25"],"ans":["5"],"pts":3,"sec":"B-5"}]}]},{"id":"info","name":"情報Ⅰ","short":"情報","minutes":60,"kind":"info","q":"2025h/info_q.pdf","crop":[[56,78,462,681],[88,41,462,681],[58,41,462,681],[58,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[56,41,462,681],[59,41,463,681],[58,41,462,681],[78,41,462,681],[58,41,462,681],[98,41,462,681],[58,41,462,681],[78,41,464,681],[58,41,462,681],[78,41,462,681],[56,41,462,681],[85,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[56,41,462,681],[58,41,462,681],[58,41,462,681],[60,41,462,681],[58,41,462,681],[65,41,462,681],[58,41,462,681],[88,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,8],"min":11,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ"],"ans":["2"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["1","2","8"],"pts":3},{"slots":["カ"],"ans":["5"],"pts":3},{"slots":["キ"],"ans":["7"],"pts":2},{"slots":["ク"],"ans":["3"],"pts":3},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ","サ"],"ans":["0","1"],"pts":3}]},{"n":2,"pts":30,"pages":[9,18],"min":16,"items":[{"slots":["ア"],"ans":["5"],"pts":2},{"slots":["イ","ウ"],"ans":["3","4"],"pts":2,"unordered":true},{"slots":["エ"],"ans":["0"],"pts":2},{"slots":["オ","カ"],"ans":["3","5"],"pts":3},{"slots":["キ"],"ans":["0"],"pts":2},{"slots":["ク"],"ans":["6"],"pts":2},{"slots":["ケ"],"ans":["3"],"pts":2},{"slots":["コ"],"ans":["5"],"pts":3},{"slots":["サ","シ"],"ans":["1","2"],"pts":3},{"slots":["ス","セ"],"ans":["1","8"],"pts":3},{"slots":["ソ"],"ans":["1"],"pts":3},{"slots":["タ"],"ans":["2"],"pts":3}]},{"n":3,"pts":25,"pages":[19,24],"min":13,"items":[{"slots":["ア"],"ans":["2"],"pts":1},{"slots":["イ"],"ans":["2"],"pts":1},{"slots":["ウ"],"ans":["2"],"pts":2},{"slots":["エ"],"ans":["3"],"pts":2},{"slots":["オ"],"ans":["5"],"pts":2},{"slots":["カ"],"ans":["4"],"pts":2},{"slots":["キ"],"ans":["1"],"pts":3},{"slots":["ク"],"ans":["1"],"pts":2},{"slots":["ケ"],"ans":["1"],"pts":2},{"slots":["コ"],"ans":["4"],"pts":2},{"slots":["サ"],"ans":["2"],"pts":3},{"slots":["シ"],"ans":["0"],"pts":3}]},{"n":4,"pts":25,"pages":[25,32],"min":15,"items":[{"slots":["ア","イ"],"ans":["3","0"],"pts":3},{"slots":["ウ","エ"],"ans":["0","2"],"pts":4,"unordered":true,"each":2},{"slots":["オ","カ"],"ans":["1","3"],"pts":4,"unordered":true,"each":2},{"slots":["キ"],"ans":["0"],"pts":2},{"slots":["ク"],"ans":["3"],"pts":3},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["3"],"pts":3},{"slots":["サ"],"ans":["2"],"pts":2},{"slots":["シ"],"ans":["4"],"pts":2}]}]}]},{"id":"2025t","year":2025,"kind":"追試験","name":"2025年 追試験","subjects":[{"id":"kokugo","name":"国語","short":"国語","minutes":90,"kind":"jp","q":"2025t/kokugo_q.pdf","crop":[[228,97,467,686],[53,64,468,686],[0,75,471,686],[51,75,467,686],[0,71,467,686],[81,76,468,686],[0,75,467,686],[228,76,467,686],[0,75,467,686],[151,76,467,686],[0,75,467,686],[228,76,468,686],[53,55,468,686],[0,56,467,686],[53,56,467,686],[0,56,468,686],[228,56,467,686],[0,76,467,686],[213,76,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[210,76,467,686],[0,95,468,686],[228,91,467,686],[0,95,468,686],[53,64,467,686],[0,64,467,686],[53,64,467,686],[0,64,467,686],[133,76,467,686],[0,76,467,686],[213,95,467,686],[0,76,467,686],[53,64,467,686],[0,74,469,686],[113,76,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686],[113,76,468,686],[51,64,467,686],[0,81,477,686],[53,76,467,686],[0,76,467,686],[228,76,467,686],[0,76,467,686]],"daimon":[{"n":1,"pts":45,"pages":[2,12],"min":20,"items":[{"slots":["1"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["3"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["4"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["5"],"ans":["2"],"pts":2,"sec":"1"},{"slots":["6"],"ans":["1"],"pts":7,"sec":"2"},{"slots":["7"],"ans":["4"],"pts":7,"sec":"3"},{"slots":["8"],"ans":["4"],"pts":7,"sec":"4"},{"slots":["9"],"ans":["2"],"pts":7,"sec":"5"},{"slots":["10"],"ans":["4"],"pts":7,"sec":"6"}]},{"n":2,"pts":45,"pages":[13,26],"min":20,"items":[{"slots":["11"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["12"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["13"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["4"],"pts":6,"sec":"2"},{"slots":["15"],"ans":["3"],"pts":6,"sec":"3"},{"slots":["16"],"ans":["3"],"pts":6,"sec":"4"},{"slots":["17"],"ans":["3"],"pts":6,"sec":"5"},{"slots":["18"],"ans":["1"],"pts":5,"sec":"6"},{"slots":["19"],"ans":["4"],"pts":7,"sec":"6"}]},{"n":3,"pts":20,"pages":[27,34],"min":10,"items":[{"slots":["20"],"ans":["2"],"pts":4,"sec":"1"},{"slots":["21"],"ans":["1"],"pts":4,"sec":"2"},{"slots":["22"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["23","24"],"ans":["2","4"],"pts":8,"sec":"3","unordered":true,"each":4}]},{"n":4,"pts":45,"pages":[35,41],"min":17,"items":[{"slots":["25"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["26"],"ans":["3"],"pts":5,"sec":"1"},{"slots":["27"],"ans":["1"],"pts":5,"sec":"1"},{"slots":["28"],"ans":["3"],"pts":7,"sec":"2"},{"slots":["29"],"ans":["2"],"pts":7,"sec":"3"},{"slots":["30"],"ans":["3"],"pts":8,"sec":"4"},{"slots":["31"],"ans":["4"],"pts":8,"sec":"5"}]},{"n":5,"pts":45,"pages":[42,47],"min":16,"items":[{"slots":["32"],"ans":["1"],"pts":5,"sec":"1"},{"slots":["33"],"ans":["4"],"pts":5,"sec":"1"},{"slots":["34"],"ans":["3"],"pts":6,"sec":"2"},{"slots":["35"],"ans":["4"],"pts":7,"sec":"3"},{"slots":["36"],"ans":["2"],"pts":7,"sec":"4"},{"slots":["37"],"ans":["1"],"pts":7,"sec":"5"},{"slots":["38"],"ans":["4"],"pts":8,"sec":"6"}]}]},{"id":"kosei","name":"公共、政治・経済","short":"公共政経","minutes":60,"kind":"jp","q":"2025t/kosei_q.pdf","crop":[[56,76,462,681],null,[58,41,462,681],[68,41,516,681],[56,41,463,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[53,41,462,681],[56,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[53,41,516,681],[53,41,462,681],[81,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[58,41,516,681],[53,41,462,681],[81,41,516,681],[58,41,462,681],[58,41,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":12,"pages":[1,4],"min":6,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["4"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":2,"pts":13,"pages":[5,9],"min":8,"items":[{"slots":["5"],"ans":["6"],"pts":3,"sec":"1"},{"slots":["6"],"ans":["9"],"pts":4,"sec":"2"},{"slots":["7"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["8"],"ans":["8"],"pts":3,"sec":"4"}]},{"n":3,"pts":19,"pages":[10,16],"min":10,"items":[{"slots":["9"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["10"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["11"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["12"],"ans":["8"],"pts":3,"sec":"4"},{"slots":["13"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["14"],"ans":["1"],"pts":4,"sec":"6"}]},{"n":4,"pts":18,"pages":[17,23],"min":9,"items":[{"slots":["15"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["16"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["18"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["19"],"ans":["1"],"pts":3,"sec":"5"},{"slots":["20"],"ans":["1"],"pts":3,"sec":"6"}]},{"n":5,"pts":19,"pages":[24,31],"min":12,"items":[{"slots":["21"],"ans":["7"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["23"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["24"],"ans":["1"],"pts":3,"sec":"4"},{"slots":["25"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["26"],"ans":["1"],"pts":3,"sec":"6"}]},{"n":6,"pts":19,"pages":[32,38],"min":10,"items":[{"slots":["27"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["29"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["30"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["31"],"ans":["1"],"pts":3,"sec":"5"},{"slots":["32"],"ans":["1"],"pts":3,"sec":"6"}]}]},{"id":"er","name":"英語リーディング","short":"英R","minutes":80,"kind":"en","q":"2025t/er_q.pdf","crop":[[56,76,462,681],[63,75,462,681],[68,66,462,681],[56,69,462,681],[58,69,462,681],[68,66,462,681],[56,69,462,681],[68,66,462,681],[56,69,462,681],[68,70,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,70,462,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[58,66,471,681],[68,70,462,681],[56,69,462,681],[58,69,462,681],[58,70,462,681],[68,70,462,681],[68,70,462,681],[56,69,462,681],[68,70,462,681],[58,66,462,681],[58,70,462,681],[68,80,462,681],[68,70,462,681]],"daimon":[{"n":1,"pts":6,"pages":[1,3],"min":4,"items":[{"slots":["1"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":2,"sec":"2"},{"slots":["3"],"ans":["2"],"pts":2,"sec":"3"}]},{"n":2,"pts":12,"pages":[4,6],"min":7,"items":[{"slots":["4"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["5"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["6"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["7"],"ans":["3"],"pts":3,"sec":"4"}]},{"n":3,"pts":9,"pages":[7,8],"min":6,"items":[{"slots":["8"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["9","10","11","12"],"ans":["5","3","1","4"],"pts":3,"sec":"2"},{"slots":["13"],"ans":["2"],"pts":3,"sec":"3"}]},{"n":4,"pts":12,"pages":[9,11],"min":8,"items":[{"slots":["14"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["15"],"ans":["4"],"pts":3,"sec":"2"},{"slots":["16"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["17"],"ans":["2"],"pts":3,"sec":"4"}]},{"n":5,"pts":16,"pages":[12,16],"min":11,"items":[{"slots":["18"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["19"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["20"],"ans":["5"],"pts":3,"sec":"3"},{"slots":["21","22"],"ans":["1","4"],"pts":4,"sec":"4","unordered":true,"each":2},{"slots":["23"],"ans":["1"],"pts":3,"sec":"5"}]},{"n":6,"pts":12,"pages":[17,21],"min":10,"items":[{"slots":["24"],"ans":["1"],"pts":3,"sec":"1"},{"slots":["25","26","27","28"],"ans":["1","4","2","5"],"pts":3,"sec":"2"},{"slots":["29","30"],"ans":["5","2"],"pts":3,"sec":"3"},{"slots":["31"],"ans":["4"],"pts":3,"sec":"4"}]},{"n":7,"pts":16,"pages":[22,26],"min":12,"items":[{"slots":["32"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["33"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["34"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["35"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["36","37"],"ans":["3","4"],"pts":4,"sec":"5","unordered":true}]},{"n":8,"pts":17,"pages":[27,32],"min":14,"items":[{"slots":["38"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["39"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["40","41","42"],"ans":["1","4","3"],"pts":4,"sec":"3","unordered":true},{"slots":["43"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["44"],"ans":["2"],"pts":4,"sec":"5"}]}]},{"id":"el","name":"英語リスニング","short":"英L","minutes":30,"kind":"listen","q":"2025t/el_q.pdf","crop":[[56,76,462,681],[68,66,462,681],[60,70,462,681],[68,66,462,681],[68,66,462,681],[56,66,475,681],[56,69,462,681],[68,66,462,681],[0,5,516,681],[56,69,462,681],[68,71,462,681],[56,69,462,681],[68,71,462,681],[60,70,462,681],[56,69,462,681],[58,66,462,681],[58,69,462,681],[68,69,462,681],[88,70,462,681],[56,69,462,681],[60,70,462,681],[58,65,463,681]],"daimon":[{"n":1,"pts":28,"pages":[1,6],"min":5,"items":[{"slots":["1"],"ans":["1"],"pts":4,"sec":"A-1"},{"slots":["2"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["3"],"ans":["4"],"pts":4,"sec":"A-3"},{"slots":["4"],"ans":["4"],"pts":4,"sec":"A-4"},{"slots":["5"],"ans":["3"],"pts":3,"sec":"B-5"},{"slots":["6"],"ans":["2"],"pts":3,"sec":"B-6"},{"slots":["7"],"ans":["1"],"pts":3,"sec":"B-7"},{"slots":["8"],"ans":["1"],"pts":3,"sec":"B-8"}],"script":[2,2],"audio":[0.0,280.9]},{"n":2,"pts":12,"pages":[7,9],"min":3,"items":[{"slots":["9"],"ans":["1"],"pts":4,"sec":"9"},{"slots":["10"],"ans":["3"],"pts":4,"sec":"10"},{"slots":["11"],"ans":["3"],"pts":4,"sec":"11"}],"script":[2,4],"audio":[280.9,459.8]},{"n":3,"pts":18,"pages":[10,11],"min":4,"items":[{"slots":["12"],"ans":["3"],"pts":3,"sec":"12"},{"slots":["13"],"ans":["4"],"pts":3,"sec":"13"},{"slots":["14"],"ans":["4"],"pts":3,"sec":"14"},{"slots":["15"],"ans":["1"],"pts":3,"sec":"15"},{"slots":["16"],"ans":["4"],"pts":3,"sec":"16"},{"slots":["17"],"ans":["1"],"pts":3,"sec":"17"}],"script":[4,6],"audio":[459.8,685.7]},{"n":4,"pts":12,"pages":[12,14],"min":5,"items":[{"slots":["18","19","20","21"],"ans":["3","2","4","1"],"pts":4,"sec":"A-18"},{"slots":["22"],"ans":["3"],"pts":1,"sec":"A-22"},{"slots":["23"],"ans":["4"],"pts":1,"sec":"A-23"},{"slots":["24"],"ans":["1"],"pts":1,"sec":"A-24"},{"slots":["25"],"ans":["2"],"pts":1,"sec":"A-25"},{"slots":["26"],"ans":["4"],"pts":4,"sec":"B-26"}],"script":[6,8],"audio":[685.7,993.6]},{"n":5,"pts":16,"pages":[15,19],"min":7,"items":[{"slots":["27"],"ans":["4"],"pts":3,"sec":"27"},{"slots":["28","29"],"ans":["6","3"],"pts":2,"sec":"28"},{"slots":["30","31"],"ans":["6","1"],"pts":2,"sec":"30"},{"slots":["32"],"ans":["2"],"pts":4,"sec":"32"},{"slots":["33"],"ans":["2"],"pts":5,"sec":"33"}],"script":[8,10],"audio":[993.6,1384.3]},{"n":6,"pts":14,"pages":[20,22],"min":6,"items":[{"slots":["34"],"ans":["4"],"pts":3,"sec":"A-34"},{"slots":["35"],"ans":["2"],"pts":3,"sec":"A-35"},{"slots":["36"],"ans":["4"],"pts":4,"sec":"B-36"},{"slots":["37"],"ans":["1"],"pts":4,"sec":"B-37"}],"script":[10,11],"audio":[1384.3,1757.8]}],"script":"2025t/el_script.pdf","scrop":[[44,50,551,824],[44,50,552,824],[44,47,552,824],[44,47,552,824],[44,45,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824],[44,47,552,824]],"audio":"2025t/el_audio.mp3"},{"id":"m1a","name":"数学Ⅰ・A","short":"数ⅠA","minutes":70,"kind":"math","q":"2025t/m1a_q.pdf","crop":[[56,78,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[131,41,462,703],[56,41,462,703],[88,41,462,703],[58,41,462,703],[88,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[98,41,462,703],[58,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[68,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[68,41,462,703]],"daimon":[{"n":1,"pts":30,"pages":[1,10],"min":22,"items":[{"slots":["ア","イ","ウ"],"ans":["8","4","6"],"pts":2},{"slots":["エ","オ","カ"],"ans":["1","1","2"],"pts":3},{"slots":["キ"],"ans":["5"],"pts":2},{"slots":["ク","ケ","コ","サ","シ"],"ans":["5","6","8","1","1"],"pts":3},{"slots":["ス"],"ans":["7"],"pts":2},{"slots":["セ","ソ"],"ans":["3","7"],"pts":3},{"slots":["タ","チ","ツ","テ"],"ans":["5","7","1","4"],"pts":3},{"slots":["ト"],"ans":["2"],"pts":3},{"slots":["ナ"],"ans":["4"],"pts":3},{"slots":["ニ","ヌ","ネ"],"ans":["2","5","0"],"pts":3},{"slots":["ノ"],"ans":["6"],"pts":3}]},{"n":2,"pts":30,"pages":[11,21],"min":19,"items":[{"slots":["ア","イ","ウ","エ"],"ans":["7","4","7","8"],"pts":3},{"slots":["オ","カ","キ","ク"],"ans":["1","4","1","3"],"pts":3},{"slots":["ケ"],"ans":["2"],"pts":3},{"slots":["コ","サ"],"ans":["1","2"],"pts":2},{"slots":["シ"],"ans":["2"],"pts":4},{"slots":["ス"],"ans":["1"],"pts":2},{"slots":["セ"],"ans":["2"],"pts":2},{"slots":["ソ"],"ans":["0"],"pts":2},{"slots":["タ"],"ans":["7"],"pts":2},{"slots":["チ"],"ans":["5"],"pts":2},{"slots":["ツ"],"ans":["3"],"pts":2},{"slots":["テ","ト"],"ans":["6","2"],"pts":3}]},{"n":3,"pts":20,"pages":[22,25],"min":11,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ","ウ","エ","オ"],"ans":["9","0","1","0"],"pts":3},{"slots":["カ","キ"],"ans":["2","1"],"pts":3},{"slots":["ク","ケ"],"ans":["3","2"],"pts":3},{"slots":["コ","サ"],"ans":["1","0"],"pts":3},{"slots":["シ","ス"],"ans":["7","0"],"pts":3},{"slots":["セ"],"ans":["0"],"pts":3}]},{"n":4,"pts":20,"pages":[26,29],"min":12,"items":[{"slots":["ア","イ"],"ans":["1","5"],"pts":2},{"slots":["ウ","エ","オ"],"ans":["1","1","5"],"pts":3},{"slots":["カ","キ"],"ans":["2","5"],"pts":3},{"slots":["ク","ケ","コ","サ"],"ans":["5","1","0","8"],"pts":3},{"slots":["シ","ス","セ","ソ","タ"],"ans":["2","5","2","1","6"],"pts":3},{"slots":["チ","ツ","テ","ト"],"ans":["3","5","7","2"],"pts":3},{"slots":["ナ","ニ"],"ans":["1","0"],"pts":3}]}]},{"id":"m2bc","name":"数学Ⅱ・B・C","short":"数ⅡBC","minutes":70,"kind":"math","q":"2025t/m2bc_q.pdf","crop":[[127,92,462,703],[56,41,471,703],[78,41,462,703],[58,41,462,703],[78,41,462,703],[56,41,462,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[56,41,462,703],[78,41,462,703],[58,41,462,703],[68,41,462,703],[56,41,466,703],[68,41,462,703],[58,41,462,703],[78,41,462,703],[56,41,466,703],[68,41,463,703],[58,41,462,703],[78,41,462,703],[58,41,462,703],[58,41,462,703],[56,41,466,703],[78,41,463,703],[58,41,462,703],[68,41,462,703],[56,41,466,703],[88,41,462,703],[58,41,462,703],[78,41,462,703],[58,41,462,703]],"daimon":[{"n":1,"pts":15,"pages":[2,5],"min":9,"items":[{"slots":["ア"],"ans":["4"],"pts":2},{"slots":["イ"],"ans":["5"],"pts":2},{"slots":["ウ"],"ans":["8"],"pts":2},{"slots":["エ"],"ans":["4"],"pts":2},{"slots":["オ"],"ans":["0"],"pts":2},{"slots":["カ","キ"],"ans":["4","3"],"pts":2},{"slots":["ク","ケ"],"ans":["8","7"],"pts":3}]},{"n":2,"pts":15,"pages":[6,10],"min":9,"items":[{"slots":["ア","イ","ウ"],"ans":["3","6","6"],"pts":3},{"slots":["エ"],"ans":["0"],"pts":2},{"slots":["オ","カ"],"ans":["1","2"],"pts":2},{"slots":["キ"],"ans":["1"],"pts":2},{"slots":["ク"],"ans":["2"],"pts":3},{"slots":["ケ"],"ans":["1"],"pts":1},{"slots":["コ","サ","シ","ス","セ","ソ"],"ans":["2","3","2","2","3","3"],"pts":2}]},{"n":3,"pts":22,"pages":[11,14],"min":12,"items":[{"slots":["ア"],"ans":["2"],"pts":2},{"slots":["イ","ウ"],"ans":["0","0"],"pts":2},{"slots":["エ","オ","カ","キ"],"ans":["2","-","4","3"],"pts":2},{"slots":["ク","ケ"],"ans":["2","0"],"pts":2},{"slots":["コ","サ"],"ans":["2","9"],"pts":2},{"slots":["シ","ス"],"ans":["0","2"],"pts":3},{"slots":["セ"],"ans":["2"],"pts":3},{"slots":["ソ"],"ans":["3"],"pts":3},{"slots":["タ"],"ans":["2"],"pts":3}]},{"n":4,"pts":16,"pages":[15,18],"min":10,"items":[{"slots":["ア","イ","ウ","エ","オ"],"ans":["-","3","-","1","2"],"pts":2},{"slots":["カ","キ"],"ans":["0","2"],"pts":2},{"slots":["ク"],"ans":["6"],"pts":1},{"slots":["ケ","コ","サ","シ","ス"],"ans":["3","-","1","2","6"],"pts":2},{"slots":["セ"],"ans":["1"],"pts":2},{"slots":["ソ"],"ans":["0"],"pts":2},{"slots":["タ","チ"],"ans":["0","4"],"pts":2},{"slots":["ツ"],"ans":["5"],"pts":3}],"choice":"選択（第4〜7問から3問）"},{"n":5,"pts":16,"pages":[19,24],"min":15,"items":[{"slots":["ア"],"ans":["1"],"pts":1},{"slots":["イ","ウ","エ"],"ans":["8","8","9"],"pts":1},{"slots":["オ","カ"],"ans":["2","0"],"pts":1},{"slots":["キ","ク"],"ans":["2","5"],"pts":1},{"slots":["ケ"],"ans":["1"],"pts":1},{"slots":["コ"],"ans":["0"],"pts":2},{"slots":["サ"],"ans":["5"],"pts":2},{"slots":["シ"],"ans":["0"],"pts":3},{"slots":["ス"],"ans":["1"],"pts":1},{"slots":["セ"],"ans":["2"],"pts":3}],"choice":"選択（第4〜7問から3問）"},{"n":6,"pts":16,"pages":[25,28],"min":10,"items":[{"slots":["ア"],"ans":["3"],"pts":2},{"slots":["イ","ウ","エ"],"ans":["3","1","5"],"pts":2},{"slots":["オ","カ","キ","ク"],"ans":["-","1","-","2"],"pts":2},{"slots":["ケ","コ","サ","シ"],"ans":["0","3","-","1"],"pts":2},{"slots":["ス"],"ans":["7"],"pts":1},{"slots":["セ","ソ","タ","チ"],"ans":["-","1","2","0"],"pts":2},{"slots":["ツ","テ","ト","ナ","ニ"],"ans":["1","0","-","1","0"],"pts":1},{"slots":["ヌ","ネ"],"ans":["0","3"],"pts":2},{"slots":["ノ","ハ","ヒ"],"ans":["0","1","1"],"pts":2}],"choice":"選択（第4〜7問から3問）"},{"n":7,"pts":16,"pages":[29,33],"min":10,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ","ウ"],"ans":["4","2"],"pts":1},{"slots":["エ"],"ans":["3"],"pts":1},{"slots":["オ"],"ans":["1"],"pts":2},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["7"],"pts":2},{"slots":["ク"],"ans":["4"],"pts":3},{"slots":["ケ"],"ans":["5"],"pts":3}],"choice":"選択（第4〜7問から3問）"}]},{"id":"phy","name":"物理","short":"物理","minutes":60,"kind":"sci","q":"2025t/phy_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[108,41,516,681],[58,41,462,681],[68,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,464,681],[68,41,516,681],[56,41,462,681],[78,41,516,681],[58,41,462,681],[78,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,462,681],[75,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681]],"daimon":[{"n":1,"pts":25,"pages":[1,6],"min":14,"items":[{"slots":["1"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["4"],"pts":2,"sec":"1"},{"slots":["3"],"ans":["6"],"pts":5,"sec":"2"},{"slots":["4"],"ans":["1"],"pts":5,"sec":"3"},{"slots":["5"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["6"],"ans":["5"],"pts":5,"sec":"5"}]},{"n":2,"pts":25,"pages":[7,14],"min":15,"items":[{"slots":["7"],"ans":["6"],"pts":5,"sec":"1"},{"slots":["8"],"ans":["1"],"pts":5,"sec":"2"},{"slots":["9"],"ans":["1"],"pts":5,"sec":"3"},{"slots":["10"],"ans":["3"],"pts":5,"sec":"4"},{"slots":["11"],"ans":["7"],"pts":5,"sec":"5"}]},{"n":3,"pts":25,"pages":[15,24],"min":14,"items":[{"slots":["12"],"ans":["5"],"pts":4,"sec":"A-1"},{"slots":["13"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["14"],"ans":["4"],"pts":4,"sec":"A-3"},{"slots":["15"],"ans":["5"],"pts":5,"sec":"B-4"},{"slots":["16"],"ans":["7"],"pts":4,"sec":"B-5"},{"slots":["17"],"ans":["1"],"pts":4,"sec":"B-6"}]},{"n":4,"pts":25,"pages":[25,28],"min":12,"items":[{"slots":["18"],"ans":["4"],"pts":5,"sec":"1"},{"slots":["19"],"ans":["5"],"pts":5,"sec":"2"},{"slots":["20"],"ans":["6"],"pts":5,"sec":"3"},{"slots":["21"],"ans":["5"],"pts":5,"sec":"4"},{"slots":["22"],"ans":["5"],"pts":2,"sec":"5"},{"slots":["23"],"ans":["4"],"pts":3,"sec":"5"}]}]},{"id":"chem","name":"化学","short":"化学","minutes":60,"kind":"sci","q":"2025t/chem_q.pdf","crop":[[68,92,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[88,41,516,681],[56,41,462,681],[58,41,462,681],[108,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[99,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[98,41,516,681],[56,41,462,681],[88,41,516,681],[58,41,462,681],[68,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,462,681],[58,41,462,681],[118,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[89,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,0,516,681],[58,41,462,681],[89,0,516,681],[58,41,462,681],[88,0,516,681],[58,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[2,7],"min":10,"items":[{"slots":["1"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["2"],"ans":["2"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["2"],"pts":4,"sec":"3"},{"slots":["4"],"ans":["4"],"pts":3,"sec":"4"},{"slots":["5"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["6"],"ans":["1"],"pts":4,"sec":"4"}]},{"n":2,"pts":20,"pages":[8,14],"min":11,"items":[{"slots":["7"],"ans":["4"],"pts":3,"sec":"1"},{"slots":["8"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["9"],"ans":["7"],"pts":3,"sec":"3"},{"slots":["10"],"ans":["3"],"pts":3,"sec":"4"},{"slots":["11"],"ans":["5"],"pts":4,"sec":"4"},{"slots":["12"],"ans":["1"],"pts":4,"sec":"4"}]},{"n":3,"pts":20,"pages":[15,22],"min":10,"items":[{"slots":["13"],"ans":["2"],"pts":3,"sec":"1"},{"slots":["14"],"ans":["5"],"pts":4,"sec":"2"},{"slots":["15"],"ans":["1"],"pts":3,"sec":"3"},{"slots":["16"],"ans":["5"],"pts":3,"sec":"4"},{"slots":["17"],"ans":["3"],"pts":3,"sec":"5"},{"slots":["18"],"ans":["4"],"pts":4,"sec":"5"}]},{"n":4,"pts":20,"pages":[23,31],"min":12,"items":[{"slots":["19"],"ans":["3"],"pts":2,"sec":"1"},{"slots":["20","21"],"ans":["5","2"],"pts":3,"sec":"1"},{"slots":["22"],"ans":["5"],"pts":3,"sec":"1"},{"slots":["23"],"ans":["1"],"pts":3,"sec":"2"},{"slots":["24"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["25"],"ans":["4"],"pts":3,"sec":"3"},{"slots":["26"],"ans":["4"],"pts":3,"sec":"3"}]},{"n":5,"pts":20,"pages":[32,38],"min":11,"items":[{"slots":["27"],"ans":["3"],"pts":3,"sec":"1"},{"slots":["28"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["29"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["30"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["31"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["32"],"ans":["6"],"pts":4,"sec":"4"}]},{"n":6,"pts":20,"pages":[39,45],"min":11,"items":[{"slots":["33"],"ans":["5"],"pts":3,"sec":"1"},{"slots":["34"],"ans":["4"],"pts":4,"sec":"2"},{"slots":["35"],"ans":["3"],"pts":3,"sec":"3"},{"slots":["36"],"ans":["2"],"pts":3,"sec":"3"},{"slots":["37"],"ans":["2"],"pts":3,"sec":"4"},{"slots":["38"],"ans":["6"],"pts":4,"sec":"4"}],"skip":"旧課程の人だけが選ぶ問題（新課程は第1〜5問）"}]},{"id":"bio","name":"生物","short":"生物","minutes":60,"kind":"sci","q":"2025t/bio_q.pdf","crop":[[56,76,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[98,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[88,41,516,681],[58,41,462,681],[98,41,516,681],[56,41,462,681],[60,41,516,681],[58,41,462,681],[98,41,516,681],[58,41,462,681],[118,41,516,681],[58,41,462,681],[118,41,516,681],[56,41,462,681],[68,41,516,681],[58,41,462,681],[67,41,516,681],[58,41,462,681],[88,41,516,681]],"daimon":[{"n":1,"pts":20,"pages":[1,6],"min":11,"items":[{"slots":["1"],"ans":["1"],"pts":4,"sec":"1"},{"slots":["2"],"ans":["3"],"pts":3,"sec":"2"},{"slots":["3"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["4"],"ans":["9"],"pts":5,"sec":"3"},{"slots":["5"],"ans":["8"],"pts":4,"sec":"3"}]},{"n":2,"pts":18,"pages":[7,11],"min":10,"items":[{"slots":["6"],"ans":["6"],"pts":4,"sec":"1"},{"slots":["7"],"ans":["2"],"pts":4,"sec":"2"},{"slots":["8","9"],"ans":["5","6"],"pts":6,"sec":"2","unordered":true,"each":3},{"slots":["10"],"ans":["3"],"pts":4,"sec":"3"}]},{"n":3,"pts":20,"pages":[12,17],"min":11,"items":[{"slots":["11","12"],"ans":["1","6"],"pts":6,"sec":"1","unordered":true,"each":3},{"slots":["13"],"ans":["6"],"pts":5,"sec":"2","partial":{"vals":"23","pts":2}},{"slots":["14"],"ans":["1"],"pts":4,"sec":"3"},{"slots":["15"],"ans":["1"],"pts":5,"sec":"3"}]},{"n":4,"pts":21,"pages":[18,25],"min":13,"items":[{"slots":["16"],"ans":["5"],"pts":3,"sec":"A-1"},{"slots":["17"],"ans":["4"],"pts":4,"sec":"A-2"},{"slots":["18"],"ans":["7"],"pts":5,"sec":"A-3"},{"slots":["19"],"ans":["5"],"pts":4,"sec":"B-4"},{"slots":["20"],"ans":["7"],"pts":5,"sec":"B-5","partial":{"vals":"8","pts":2}}]},{"n":5,"pts":21,"pages":[26,31],"min":11,"items":[{"slots":["21","22"],"ans":["4","7"],"pts":8,"sec":"1","unordered":true,"each":4},{"slots":["23"],"ans":["2"],"pts":5,"sec":"2"},{"slots":["24"],"ans":["3"],"pts":4,"sec":"3"},{"slots":["25"],"ans":["4"],"pts":4,"sec":"4"}]}]},{"id":"info","name":"情報Ⅰ","short":"情報","minutes":60,"kind":"info","q":"2025t/info_q.pdf","crop":[[56,78,462,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,462,681],[60,41,462,681],[58,41,462,681],[88,41,462,681],[56,41,462,681],[78,41,462,681],[58,41,462,681],[78,41,462,681],[58,41,462,681],[78,41,463,681],[58,41,463,681],[67,41,462,681],[58,41,462,681],[98,41,462,681],[56,41,462,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[53,41,462,681],[68,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,463,681],[88,41,462,681],[58,41,462,681],[88,41,462,681],[58,41,462,681]],"daimon":[{"n":1,"pts":20,"pages":[1,8],"min":11,"items":[{"slots":["ア"],"ans":["3"],"pts":2},{"slots":["イ"],"ans":["2"],"pts":2},{"slots":["ウ"],"ans":["1"],"pts":3},{"slots":["エ"],"ans":["2"],"pts":3},{"slots":["オ","カ"],"ans":["0","3"],"pts":2},{"slots":["キ","ク"],"ans":["1","4"],"pts":3},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["1"],"pts":3}]},{"n":2,"pts":30,"pages":[9,18],"min":17,"items":[{"slots":["ア"],"ans":["8"],"pts":2},{"slots":["イ"],"ans":["7"],"pts":2},{"slots":["ウ"],"ans":["2"],"pts":2},{"slots":["エ"],"ans":["0"],"pts":2},{"slots":["オ"],"ans":["3"],"pts":2},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["1"],"pts":3},{"slots":["ク"],"ans":["2"],"pts":2},{"slots":["ケ"],"ans":["2"],"pts":2},{"slots":["コ"],"ans":["4"],"pts":2},{"slots":["サ"],"ans":["2"],"pts":2},{"slots":["シ"],"ans":["2"],"pts":2},{"slots":["ス","セ"],"ans":["1","3"],"pts":3},{"slots":["ソ"],"ans":["6"],"pts":2}]},{"n":3,"pts":25,"pages":[19,24],"min":13,"items":[{"slots":["ア"],"ans":["5"],"pts":2},{"slots":["イ"],"ans":["8"],"pts":2},{"slots":["ウ"],"ans":["4"],"pts":1},{"slots":["エ"],"ans":["0"],"pts":2},{"slots":["オ"],"ans":["3"],"pts":2},{"slots":["カ"],"ans":["5"],"pts":2},{"slots":["キ"],"ans":["6"],"pts":2},{"slots":["ク"],"ans":["1"],"pts":1},{"slots":["ケ"],"ans":["0"],"pts":3},{"slots":["コ"],"ans":["4"],"pts":2},{"slots":["サ"],"ans":["c"],"pts":2},{"slots":["シ"],"ans":["8"],"pts":2},{"slots":["ス"],"ans":["b"],"pts":2}]},{"n":4,"pts":25,"pages":[25,33],"min":14,"items":[{"slots":["ア"],"ans":["1"],"pts":2},{"slots":["イ"],"ans":["2"],"pts":3},{"slots":["ウ"],"ans":["0"],"pts":3},{"slots":["エ"],"ans":["2"],"pts":3},{"slots":["オ"],"ans":["3"],"pts":3},{"slots":["カ"],"ans":["2"],"pts":2},{"slots":["キ"],"ans":["3"],"pts":3},{"slots":["ク"],"ans":["1"],"pts":3},{"slots":["ケ"],"ans":["2"],"pts":3}]}]}]}],"sizes":{"2026h/kokugo_q.pdf":2738667,"2026h/kosei_q.pdf":1346529,"2026h/er_q.pdf":1481995,"2026h/el_q.pdf":1570054,"2026h/el_script.pdf":179900,"2026h/el_audio.mp3":8734465,"2026h/m1a_q.pdf":763405,"2026h/m2bc_q.pdf":942671,"2026h/phy_q.pdf":1020720,"2026h/chem_q.pdf":999531,"2026h/bio_q.pdf":1242355,"2026h/info_q.pdf":2262061,"2026t/kokugo_q.pdf":1066961,"2026t/kosei_q.pdf":874342,"2026t/er_q.pdf":1343761,"2026t/el_q.pdf":1935444,"2026t/el_script.pdf":176780,"2026t/el_audio.mp3":8764375,"2026t/m1a_q.pdf":760913,"2026t/m2bc_q.pdf":895883,"2026t/phy_q.pdf":1002808,"2026t/chem_q.pdf":947502,"2026t/bio_q.pdf":1291716,"2026t/info_q.pdf":1921593,"2025h/kokugo_q.pdf":1042743,"2025h/kosei_q.pdf":1048614,"2025h/er_q.pdf":1382907,"2025h/el_q.pdf":1208406,"2025h/el_script.pdf":196471,"2025h/el_audio.mp3":8748252,"2025h/m1a_q.pdf":1132701,"2025h/m2bc_q.pdf":873513,"2025h/phy_q.pdf":1368088,"2025h/chem_q.pdf":1320336,"2025h/bio_q.pdf":1154346,"2025h/info_q.pdf":1381118,"2025t/kokugo_q.pdf":946280,"2025t/kosei_q.pdf":1533037,"2025t/er_q.pdf":1842702,"2025t/el_q.pdf":1503744,"2025t/el_script.pdf":178614,"2025t/el_audio.mp3":8747732,"2025t/m1a_q.pdf":993108,"2025t/m2bc_q.pdf":787906,"2025t/phy_q.pdf":1210366,"2025t/chem_q.pdf":1492903,"2025t/bio_q.pdf":1137151,"2025t/info_q.pdf":1523604}}; window.BUILD = '3cf5e4b8e35f';</script>
+<script>
+'use strict';
+/* ============================================================
+   共テ過去問（大問ごと） — core: data, storage, sync, files, grading
+   ============================================================ */
+const CAT = window.CATALOG;
+const EXAM_DAY = new Date(2027, 0, 16);
+const DATA_REPO = 'unyan478-ux/kokyo-seikei-data';
+const REC_PATH = 'kakomon/records.json';
+const FILE_DIR = 'kakomon/files/';
+const K_DOC = 'kkm.doc.v1', K_CLOUD = 'kkm.cloud.v1', K_DIRTY = 'kkm.dirty.v1', K_DEV = 'kkm.device.v1', K_UI = 'kkm.ui.v1';
+const K_KPS_CLOUD = 'kps.cloud.v1', K_CLOUD_OFF = 'kkm.cloud.off';   // the 一問一答 app lives on the same site and uses the same key
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]local\b/.test(location.search);
+/* the 本試験 are kept for the full mock runs in the plan (2025本 on 12/29-30, 2026本 on 1/2-3) */
+const RESERVED = { '2025h': { until: 20261231, label: '12/29〜30の通し演習用' }, '2026h': { until: 20270104, label: '1/2〜3の通し演習用' } };
+const PRIORITY = { kosei: 9, kokugo: 8, er: 7, chem: 6, phy: 6, bio: 6, info: 6, m1a: 4, m2bc: 4, el: 3 };
+
+/* ---------- helpers ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mmss = sec => { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+const dnum = dt => dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate();
+const dfrom = n => new Date(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100);
+function dayOf(ms) { const d = new Date(ms); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return dnum(d); }
+const today = () => dayOf(Date.now());
+const md = n => (Math.floor(n / 100) % 100) + '/' + (n % 100);
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const mdw = n => md(n) + '(' + WD[dfrom(n).getDay()] + ')';
+const dayGap = (a, b) => Math.round((dfrom(b) - dfrom(a)) / 864e5);
+function daysLeft() { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((EXAM_DAY - t) / 864e5); }
+const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + 'MB';
+const shown = ch => ch === '-' ? '−' : ch;
+const LS = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } },
+};
+function toast(text, ms) {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = text; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), ms || 2600);
+}
+function err(kind, msg) { const e = new Error(msg); e.kind = kind; return e; }
+
+/* ---------- catalog index ---------- */
+const ALL = [], BYK = new Map(), SUBJ = new Map(), ALPHA = {};
+(function index() {
+  for (const ex of CAT.exams) for (const s of ex.subjects) {
+    if (!SUBJ.has(s.id)) SUBJ.set(s.id, { id: s.id, name: s.name, short: s.short, kind: s.kind });
+    for (const d of s.daimon) {
+      const e = { k: ex.id + '.' + s.id + '.' + d.n, ex, s, d };
+      ALL.push(e); BYK.set(e.k, e);
+    }
+  }
+  // keypad for each subject: every character that appears in its answers, at least 1-9
+  for (const [sid, info] of SUBJ) {
+    const seen = new Set();
+    for (const e of ALL) if (e.s.id === sid) for (const it of e.d.items) for (const a of it.ans) for (const ch of a) seen.add(ch);
+    let keys = '123456789'.split('');
+    if (info.kind === 'math' || info.kind === 'info' || seen.has('0')) keys = '0123456789'.split('');
+    const letters = [...seen].filter(c => /[a-z]/.test(c)).sort();
+    if (letters.length) { const last = letters[letters.length - 1].charCodeAt(0); for (let c = 97; c <= Math.max(last, 100); c++) keys.push(String.fromCharCode(c)); }
+    if (info.kind === 'math' || seen.has('-')) keys.push('-');
+    ALPHA[sid] = keys;
+  }
+})();
+const examLabel = ex => ex.year + (ex.kind === '本試験' ? '本試' : '追試');
+const titleOf = e => e.s.short + ' 第' + e.d.n + '問';
+
+/* ---------- grading ---------- */
+/* each item: {slots, ans (acceptable characters per slot), pts, unordered?, each?, dep?, partial?, cond?} */
+function expected(it, A) {
+  const ans = it.ans.slice();
+  if (it.cond) { const i = it.slots.indexOf(it.cond.slot); ans[i] = it.cond.map[A[it.cond.on]] || ''; }
+  return ans;
+}
+function grade(d, A) {
+  A = A || {};
+  const okSlot = {};
+  for (const it of d.items) {
+    const exp = expected(it, A);
+    const pool = it.unordered === true ? it.slots.map((s, i) => i) : Array.isArray(it.unordered) ? it.unordered.map(s => it.slots.indexOf(s)) : [];
+    const free = exp.filter((e, i) => pool.includes(i));
+    it.slots.forEach((s, i) => {
+      const v = A[s] || '';
+      if (!v) { okSlot[s] = false; return; }
+      if (pool.includes(i)) {
+        const j = free.findIndex(e => e.includes(v));
+        okSlot[s] = j >= 0; if (j >= 0) free.splice(j, 1);
+      } else okSlot[s] = exp[i] !== '' && exp[i].includes(v);
+    });
+  }
+  let score = 0;
+  const rows = d.items.map(it => {
+    const n = it.slots.filter(s => okSlot[s]).length;
+    const all = n === it.slots.length;
+    let got = it.each ? it.each * n : all ? it.pts : 0;
+    let note = '';
+    if (!all && it.partial && it.slots.length === 1 && A[it.slots[0]] && it.partial.vals.includes(A[it.slots[0]])) { got = it.partial.pts; note = '部分点'; }
+    if (got && it.dep && !it.dep.every(s => okSlot[s])) { got = 0; note = it.dep.join('・') + 'が正解のときだけ得点'; }
+    score += got;
+    return { it, got, all, note, exp: expected(it, A) };
+  });
+  return { score, max: d.pts, rows, okSlot };
+}
+/* the right answer for one slot, as text */
+function answerText(it, i) {
+  if (it.cond && it.slots[i] === it.cond.slot) return '(' + it.cond.on + 'が' + Object.entries(it.cond.map).map(([k, v]) => k + 'なら' + v).join('・') + ')';
+  return it.ans[i].split('').map(shown).join('か');
+}
+function slotCount(d) { return d.items.reduce((n, it) => n + it.slots.length, 0); }
+
+/* ---------- records (synced) ----------
+   doc = {app:'kkm', v:1, savedAt, attempts:{id:{id,k,at,sec,sc,mx,a,dev}}, drafts:{k:{a,sec,at}|{x:1,at}}, del:{id:at}, prefs:{subjects,at}} */
+const Store = {
+  doc: null, dev: '',
+  init() {
+    const d = LS.get(K_DOC);
+    this.doc = d && d.app === 'kkm' ? d : { app: 'kkm', v: 1 };
+    for (const f of ['attempts', 'drafts', 'del']) if (!this.doc[f] || typeof this.doc[f] !== 'object') this.doc[f] = {};
+    if (!this.doc.prefs) this.doc.prefs = { at: 0 };
+    this.dev = LS.get(K_DEV) || Math.random().toString(36).slice(2, 9);
+    LS.set(K_DEV, this.dev);
+  },
+  save() { this.doc.savedAt = Date.now(); LS.set(K_DOC, this.doc); },
+  changed() { this.save(); Cloud.touch(); },
+  byK() {
+    const m = new Map();
+    for (const a of Object.values(this.doc.attempts)) { if (!m.has(a.k)) m.set(a.k, []); m.get(a.k).push(a); }
+    for (const v of m.values()) v.sort((x, y) => x.at - y.at);
+    return m;
+  },
+  draft(k) { const d = this.doc.drafts[k]; return d && !d.x ? d : null; },
+  setDraft(k, a, sec) { this.doc.drafts[k] = { a: Object.assign({}, a), sec: Math.round(sec), at: Date.now() }; this.changed(); },
+  clearDraft(k) { if (this.draft(k)) { this.doc.drafts[k] = { x: 1, at: Date.now() }; this.changed(); } },
+  addAttempt(k, A, sec) {
+    const e = BYK.get(k), g = grade(e.d, A);
+    const id = Date.now().toString(36) + '-' + this.dev;
+    const att = { id, k, at: Date.now(), sec: Math.round(sec), sc: g.score, mx: g.max, a: Object.assign({}, A), dev: this.dev };
+    this.doc.attempts[id] = att;
+    this.doc.drafts[k] = { x: 1, at: Date.now() };
+    this.changed();
+    return att;
+  },
+  removeAttempt(id) { if (this.doc.attempts[id]) { delete this.doc.attempts[id]; this.doc.del[id] = Date.now(); this.changed(); } },
+  subjects() { const s = this.doc.prefs.subjects; return Array.isArray(s) && s.length ? s : [...SUBJ.keys()]; },
+  setSubjects(list) { this.doc.prefs = Object.assign({}, this.doc.prefs, { subjects: list, at: Date.now() }); this.changed(); },
+};
+/* fold another copy of the records into ours. changed: ours got something new; behind: the other copy lacks something we have */
+function mergeDoc(r) {
+  const L = Store.doc; let changed = false, behind = false;
+  const ra = r.attempts || {}, rd = r.del || {}, rdr = r.drafts || {};
+  for (const id in rd) if (!L.del[id]) { L.del[id] = rd[id]; changed = true; }
+  for (const id in L.del) if (!rd[id]) behind = true;
+  for (const id in ra) if (!L.attempts[id] && !L.del[id] && ra[id] && ra[id].k) { L.attempts[id] = ra[id]; changed = true; }
+  for (const id in L.attempts) if (L.del[id]) { delete L.attempts[id]; changed = true; }
+  for (const id in L.attempts) if (!ra[id]) behind = true;
+  for (const k of new Set([...Object.keys(L.drafts), ...Object.keys(rdr)])) {
+    const a = L.drafts[k], b = rdr[k];
+    if (b && (!a || b.at > a.at)) { L.drafts[k] = b; changed = true; }
+    else if (a && (!b || a.at > b.at)) behind = true;
+  }
+  const rp = r.prefs || { at: 0 };
+  if ((rp.at || 0) > (L.prefs.at || 0)) { L.prefs = rp; changed = true; }
+  else if ((L.prefs.at || 0) > (rp.at || 0)) behind = true;
+  return { changed, behind };
+}
+function recordsDoc() { return Object.assign({}, Store.doc, { savedAt: Date.now(), by: Store.dev }); }
+
+/* ---------- sync through the private GitHub repository (same key as the 一問一答 app) ---------- */
+function b64enc(str) {
+  const bytes = new TextEncoder().encode(str); let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function b64dec(b64) {
+  const s = atob(String(b64).replace(/\s/g, '')), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return new TextDecoder().decode(b);
+}
+const hhmm = ms => { const d = new Date(ms); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const Cloud = {
+  cfg: null, recPath: REC_PATH, fileDir: FILE_DIR, state: 'off', sha: null, timer: 0, busy: false, again: false, lastOk: 0, lastTry: 0, detail: '', listening: false, from: '',
+  get dirty() { return !!LS.get(K_DIRTY); },
+  setDirty(v) { if (v) LS.set(K_DIRTY, 1); else LS.del(K_DIRTY); },
+  init() {
+    let c = LS.get(K_CLOUD);
+    if (!(c && c.token) && !LS.get(K_CLOUD_OFF)) {
+      // the 一問一答 app on this site is already connected: use the same key
+      const k = LS.get(K_KPS_CLOUD);
+      if (k && typeof k.token === 'string' && k.token) { c = { token: k.token, repo: k.repo || DATA_REPO }; LS.set(K_CLOUD, c); this.from = 'kps'; }
+    }
+    this.cfg = c && typeof c.token === 'string' && c.token ? { token: c.token, repo: c.repo || DATA_REPO } : null;
+    this.set(this.cfg ? 'idle' : 'off');
+    if (!this.cfg) return;
+    this.listen();
+    this.sync();
+  },
+  listen() { if (!this.listening) { this.listening = true; window.addEventListener('online', () => this.sync()); } },
+  label() {
+    return ({ off: '鍵が未設定（下の「同期とオフライン」）', idle: '同期の準備中', syncing: '同期中…',
+      ok: '同期済み ' + (this.lastOk ? hhmm(this.lastOk) : ''), offline: 'オフライン：つながったら自動で同期',
+      auth: '鍵が使えません（下の「同期とオフライン」）', error: '同期できませんでした（自動でやり直します）' })[this.state] || '';
+  },
+  set(s, detail) {
+    this.state = s; if (detail !== undefined) this.detail = detail;
+    $$('.sync').forEach(el => { el.className = 'sync ' + s; el.textContent = this.label(); });
+    const m = $('#cloud-msg'); if (m && (s === 'auth' || s === 'error')) { m.textContent = this.detail; m.classList.add('bad'); }
+  },
+  headers(extra) { return Object.assign({ Authorization: 'Bearer ' + this.cfg.token, 'X-GitHub-Api-Version': '2022-11-28' }, extra || {}); },
+  async api(method, path, body) {
+    let r;
+    try {
+      r = await fetch('https://api.github.com/repos/' + this.cfg.repo + '/contents/' + path, {
+        method, cache: 'no-store',
+        headers: this.headers(Object.assign({ Accept: 'application/vnd.github+json' }, body ? { 'Content-Type': 'application/json' } : {})),
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch (e) { throw err('offline', 'ネットにつながっていません'); }
+    if (r.status === 401) throw err('auth', '鍵が正しくないか、期限が切れています。新しい鍵を作って、つなぎ直してください。');
+    if (r.status === 403 && method === 'PUT') throw err('auth', '鍵に書き込みの権限がありません（Contents を Read and write に）。');
+    if (r.status === 403) throw err('error', 'GitHub が一時的に使えません（' + r.status + '）');
+    if (r.status === 404 && method === 'PUT') throw err('auth', 'この鍵では kokyo-seikei-data に書き込めません。');
+    return r;
+  },
+  async pull() {
+    const r = await this.api('GET', this.recPath);
+    if (r.status === 404) { this.sha = null; return null; }
+    if (!r.ok) throw err('error', 'GitHub から読めませんでした（' + r.status + '）');
+    const j = await r.json();
+    this.sha = j.sha;
+    try { return JSON.parse(b64dec(j.content)); } catch (e) { return null; }
+  },
+  async push() {
+    const body = { message: 'kakomon sync ' + Store.dev + ' ' + new Date().toISOString(), content: b64enc(JSON.stringify(recordsDoc())) };
+    if (this.sha) body.sha = this.sha;
+    const r = await this.api('PUT', this.recPath, body);
+    if (r.status === 409 || r.status === 422) throw err('conflict', 'conflict');
+    if (!r.ok) throw err('error', 'GitHub に書き込めませんでした（' + r.status + '）');
+    const j = await r.json();
+    this.sha = j.content && j.content.sha;
+  },
+  async sync() {
+    if (!this.cfg) return;
+    if (this.busy) { this.again = true; return; }
+    clearTimeout(this.timer); this.timer = 0;
+    this.busy = true; this.lastTry = Date.now(); this.set('syncing');
+    try {
+      for (let i = 0; ; i++) {
+        const remote = await this.pull();
+        const res = remote && remote.app === 'kkm' ? mergeDoc(remote) : { changed: false, behind: true };
+        if (res.changed) { Store.save(); UI.dataChanged(); }
+        if (res.behind || this.dirty) {
+          try { await this.push(); } catch (e) { if (e.kind === 'conflict' && i < 4) continue; throw e; }
+        }
+        break;
+      }
+      this.setDirty(false); this.lastOk = Date.now(); this.set('ok');
+    } catch (e) {
+      const k = e.kind === 'offline' || e.kind === 'auth' ? e.kind : 'error';
+      this.set(k, e.message);
+      if (k !== 'auth') this.schedule(k === 'offline' ? 60000 : 30000);
+    } finally {
+      this.busy = false;
+      if (this.again) { this.again = false; this.schedule(2000); }
+    }
+  },
+  schedule(ms) { if (!this.cfg || this.timer) return; this.timer = setTimeout(() => { this.timer = 0; this.sync(); }, ms); },
+  /* while solving: send at most every 2 minutes; finishing a 大問 or leaving the app sends right away */
+  touch() { this.setDirty(true); this.schedule(120000); },
+  soon() { if (this.cfg && this.dirty) { clearTimeout(this.timer); this.timer = 0; this.schedule(1500); } },
+  onVisible() { if (this.cfg && Date.now() - this.lastTry > 30000) this.sync(); },
+  onHidden() { if (this.cfg && this.dirty) this.sync(); },
+  async connect(token, repo) {
+    token = String(token || '').trim();
+    if (!/^[A-Za-z0-9_]{20,}$/.test(token)) throw err('auth', '鍵の形がちがいます。github_pat_ で始まる文字を、前後の空白なしで貼りつけてください。');
+    const prev = this.cfg;
+    this.cfg = { token, repo: repo || DATA_REPO };
+    try { await this.pull(); } catch (e) { this.cfg = prev; throw e; }
+    this.listen();
+    await this.sync();
+    if (this.state === 'auth') { const msg = this.detail; this.cfg = prev; this.set(prev ? 'idle' : 'off'); throw err('auth', msg); }
+    LS.set(K_CLOUD, this.cfg); LS.del(K_CLOUD_OFF);
+  },
+  disconnect() { this.cfg = null; LS.del(K_CLOUD); LS.set(K_CLOUD_OFF, 1); clearTimeout(this.timer); this.timer = 0; this.set('off'); },
+};
+
+/* local testing only: keep test records away from the real file */
+if (LOCAL) { const m = /[?&]rec=([\w/.-]+)/.exec(location.search); if (m) Cloud.recPath = m[1]; }
+
+/* ---------- problem files: fetched once from the private repository, then kept on the device ---------- */
+const Files = {
+  CACHE: 'kkm-files-v1',
+  have: new Set(),
+  key: p => 'https://files.kakomon.invalid/' + p,
+  size: p => (CAT.sizes && CAT.sizes[p]) || 0,
+  async refresh() {
+    try {
+      const c = await caches.open(this.CACHE);
+      const ks = await c.keys();
+      this.have = new Set(ks.map(r => new URL(r.url).pathname.slice(1)));
+    } catch (e) { this.have = new Set(); }
+    return this.have;
+  },
+  async get(p, onprog) {
+    let c = null;
+    try { c = await caches.open(this.CACHE); const hit = await c.match(this.key(p)); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
+    return this.download(p, onprog, c);
+  },
+  async download(p, onprog, c) {
+    let r;
+    if (LOCAL) {
+      try { r = await fetch('files/' + p, { cache: 'no-store' }); } catch (e) { throw err('offline', 'ネットにつながっていません'); }
+    } else {
+      if (!Cloud.cfg) throw err('nokey', '問題を読み込む鍵がまだつながっていません。ホームのいちばん下「同期とオフライン」でつないでください。');
+      try {
+        r = await fetch('https://api.github.com/repos/' + Cloud.cfg.repo + '/contents/' + Cloud.fileDir + p,
+          { cache: 'no-store', headers: Cloud.headers({ Accept: 'application/vnd.github.raw+json' }) });
+      } catch (e) { throw err('offline', 'この問題はまだこの端末に保存されていません。ネットにつながっているときに一度開くか、「まとめて保存」をしてください。'); }
+    }
+    if (r.status === 401) throw err('auth', '鍵が正しくないか、期限が切れています。');
+    if (r.status === 404) throw err('missing', '問題ファイルが見つかりません（' + p + '）');
+    if (!r.ok) throw err('error', '問題を読み込めませんでした（' + r.status + '）');
+    const total = this.size(p) || Number(r.headers.get('content-length')) || 0;
+    let blob;
+    try {
+      if (r.body && r.body.getReader && onprog) {
+        const rd = r.body.getReader(), parts = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onprog(total ? Math.min(1, got / total) : 0, got); }
+        blob = new Blob(parts);
+      } else blob = await r.blob();
+    } catch (e) { throw err('offline', '通信が途中で切れました。電波のよいところでもう一度開いてください。'); }
+    // a cut-off download must never be kept as if it were the whole file
+    if (this.size(p) && blob.size !== this.size(p)) throw err('offline', '通信が途中で切れました（' + mb(blob.size) + ' / ' + mb(this.size(p)) + '）。もう一度開いてください。');
+    const type = p.endsWith('.mp3') ? 'audio/mpeg' : 'application/pdf';
+    try {
+      if (!c) c = await caches.open(this.CACHE);
+      await c.put(this.key(p), new Response(blob, { headers: { 'Content-Type': type } }));
+      this.have.add(p);
+    } catch (e) { /* storage full or unavailable: still show it this time */ }
+    return blob.arrayBuffer();
+  },
+  async clear() { try { await caches.delete(this.CACHE); } catch (e) { /* ignore */ } this.have = new Set(); },
+};
+function filesOf(s) { return [s.q, s.script, s.audio].filter(Boolean); }
+
+/* ============================================================
+   UI: home / solve / result
+   ============================================================ */
+const ui = Object.assign({ subj: 'kosei', budget: 0, zoom: {} }, LS.get(K_UI) || {});
+const saveUi = () => LS.set(K_UI, ui);
+let view = 'home';
+
+/* ---------- PDF pages ---------- */
+let pdfjsLib = null;
+async function loadPdfjs() {
+  if (!pdfjsLib) {
+    pdfjsLib = await import('./pdfjs/pdf.min.mjs');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.min.mjs';
+  }
+  return pdfjsLib;
+}
+const Pages = {
+  doc: null, io: null, wraps: [], zoom: 1, host: null, token: 0,
+  async show(host, path, a, b, zoom, rtl, crops) {
+    this.close();
+    const my = ++this.token;
+    this.host = host; this.zoom = zoom; this.rtl = rtl;
+    host.innerHTML = '<div class="loading"><div id="ld-t">問題を読み込み中…</div><div class="bar-prog"><i id="ld-b"></i></div></div>';
+    let buf;
+    try {
+      buf = await Files.get(path, (f, got) => {
+        const t = $('#ld-t'), bar = $('#ld-b');
+        if (t) t.textContent = '問題をダウンロード中… ' + mb(got);
+        if (bar) bar.style.width = Math.round(f * 100) + '%';
+      });
+      if (my !== this.token) return;
+      const lib = await loadPdfjs();
+      this.doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, cMapUrl: new URL('pdfjs/cmaps/', location.href).href, cMapPacked: true, standardFontDataUrl: new URL('pdfjs/standard_fonts/', location.href).href }).promise;
+    } catch (e) {
+      if (my === this.token) host.innerHTML = '<div class="loading">' + esc(e.message || '問題を開けませんでした') + '</div>';
+      return false;
+    }
+    if (my !== this.token) return;
+    const box = document.createElement('div'); box.className = 'pgs';
+    host.replaceChildren(box);
+    this.io = new IntersectionObserver(ents => {
+      for (const en of ents) { if (en.isIntersecting) this.draw(en.target); else this.drop(en.target); }
+    }, { root: null, rootMargin: '1200px 0px' });
+    for (let p = a; p <= b; p++) {
+      const page = await this.doc.getPage(p);
+      if (my !== this.token) return;
+      const vp = page.getViewport({ scale: 1 });
+      const c = (crops && crops[p - 1]) || [0, 0, vp.width, vp.height];
+      const w = document.createElement('div');
+      w.className = 'pg'; w._page = page; w._crop = c; w._vw = c[2] - c[0]; w._ar = (c[3] - c[1]) / (c[2] - c[0]);
+      box.appendChild(w); this.wraps.push(w);
+    }
+    this.layout();
+    for (const w of this.wraps) this.io.observe(w);
+    return true;
+  },
+  layout() {
+    if (!this.host) return;
+    const W = Math.min(this.host.clientWidth || window.innerWidth, 900);
+    const box = this.host.firstElementChild; if (!box) return;
+    const pw = Math.round((W - 8) * this.zoom);
+    box.style.width = pw + 'px';
+    for (const w of this.wraps) { w.style.width = pw + 'px'; w.style.height = Math.round(pw * w._ar) + 'px'; }
+    if (this.rtl && this.zoom > 1) requestAnimationFrame(() => { this.host.scrollLeft = this.host.scrollWidth; });
+  },
+  setZoom(z) {
+    const y = window.scrollY / Math.max(1, document.documentElement.scrollHeight);
+    this.zoom = z; this.layout();
+    window.scrollTo(0, y * document.documentElement.scrollHeight);
+    for (const w of this.wraps) { w._scale = 0; const r = w.getBoundingClientRect(); if (r.bottom > -1200 && r.top < innerHeight + 1200) this.draw(w); else this.drop(w); }
+  },
+  async draw(w) {
+    const cssW = w.clientWidth; if (!cssW) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const px = Math.min(cssW * dpr, 2400);
+    const scale = px / w._vw;
+    if (w._busy) { w._again = true; return; }
+    if (w._scale && Math.abs(w._scale - scale) < 0.01) return;
+    w._busy = true;
+    try {
+      const k = w._crop;
+      const vp = w._page.getViewport({ scale, offsetX: -k[0] * scale, offsetY: -k[1] * scale });
+      const c = document.createElement('canvas');
+      c.width = Math.floor((k[2] - k[0]) * scale); c.height = Math.floor((k[3] - k[1]) * scale);
+      await w._page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      const old = w.querySelector('canvas'); if (old) { old.width = 0; old.remove(); }
+      w.prepend(c); w._scale = scale;
+    } catch (e) { /* page closed while drawing */ }
+    w._busy = false;
+    if (w._again) { w._again = false; this.draw(w); }
+  },
+  drop(w) { const c = w.querySelector('canvas'); if (c) { c.width = 0; c.remove(); } w._scale = 0; },
+  close() {
+    this.token++;
+    if (this.io) this.io.disconnect();
+    for (const w of this.wraps) this.drop(w);
+    this.wraps = []; this.io = null;
+    if (this.doc) { try { this.doc.destroy(); } catch (e) { /* ignore */ } }
+    this.doc = null; this.host = null;
+  },
+};
+
+/* ---------- listening audio ---------- */
+const Player = {
+  el: null, a: 0, b: 0, url: '',
+  async load(path, a, b) {
+    this.stop();
+    this.a = a; this.b = b;
+    const buf = await Files.get(path, f => { const t = $('#pl-t'); if (t) t.textContent = '音声 ' + Math.round(f * 100) + '%'; });
+    this.url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+    const el = this.el = new Audio();
+    el.preload = 'auto'; el.src = this.url;
+    el.addEventListener('loadedmetadata', () => { el.currentTime = a; this.paint(); });
+    el.addEventListener('timeupdate', () => { if (el.currentTime >= this.b) { el.pause(); el.currentTime = this.b; } this.paint(); });
+    el.addEventListener('play', () => this.paint());
+    el.addEventListener('pause', () => this.paint());
+    this.paint();
+  },
+  toggle() { if (!this.el) return; if (this.el.paused) { if (this.el.currentTime >= this.b - 0.2) this.el.currentTime = this.a; this.el.play().catch(() => {}); } else this.el.pause(); },
+  skip(s) { if (this.el) this.el.currentTime = Math.max(this.a, Math.min(this.b, this.el.currentTime + s)); },
+  seekFrac(f) { if (this.el) this.el.currentTime = this.a + (this.b - this.a) * f; },
+  paint() {
+    const el = this.el; if (!el) return;
+    const t = $('#pl-t'), r = $('#pl-r'), p = $('#pl-p');
+    const cur = Math.max(0, el.currentTime - this.a), len = this.b - this.a;
+    if (t) t.textContent = mmss(cur) + ' / ' + mmss(len);
+    if (r && document.activeElement !== r) r.value = String(Math.round(cur / len * 1000));
+    if (p) p.textContent = el.paused ? '▶' : '❚❚';
+  },
+  stop() { if (this.el) { this.el.pause(); this.el.src = ''; this.el = null; } if (this.url) { URL.revokeObjectURL(this.url); this.url = ''; } },
+};
+
+/* ---------- timer ---------- */
+const Timer = {
+  base: 0, t0: 0, running: false, manual: false, iv: 0, warned: false,
+  start(sec) { this.base = sec || 0; this.running = false; this.manual = false; this.warned = false; this.resume(); clearInterval(this.iv); this.iv = setInterval(() => this.tick(), 1000); this.tick(); },
+  now() { return this.base + (this.running ? (Date.now() - this.t0) / 1000 : 0); },
+  pause() { if (this.running) { this.base = this.now(); this.running = false; } this.tick(); },
+  resume() { if (!this.running) { this.t0 = Date.now(); this.running = true; } this.tick(); },
+  stop() { this.pause(); clearInterval(this.iv); this.iv = 0; },
+  tick() {
+    const el = $('#tm'); if (!el || !S.e) return;
+    const sec = this.now(), lim = S.e.d.min * 60;
+    el.textContent = mmss(sec);
+    const box = el.parentElement;
+    box.classList.toggle('over', sec > lim);
+    box.classList.toggle('paused', !this.running);
+    if (sec > lim && !this.warned && !S.review) { this.warned = true; toast('目安の' + S.e.d.min + '分を過ぎました'); }
+    if (this.running && !S.review && Math.floor(sec) % 15 === 0) saveDraft();
+  },
+};
+
+/* ---------- solve view ---------- */
+const S = { e: null, A: {}, order: [], focus: 0, review: null, open: false, src: 'q' };
+function openSolve(k, opts) {
+  const e = BYK.get(k); if (!e) return go('home');
+  opts = opts || {};
+  S.e = e; S.review = opts.review || null; S.src = 'q';
+  S.order = e.d.items.flatMap(it => it.slots);
+  if (S.review) { S.A = Object.assign({}, S.review.a); }
+  else {
+    const dr = opts.fresh ? null : Store.draft(k);
+    S.A = dr ? Object.assign({}, dr.a) : {};
+    S.startSec = dr ? dr.sec : 0;
+  }
+  S.focus = Math.max(0, S.order.findIndex(s => !S.A[s]));
+  S.open = !!S.review || e.s.kind === 'listen';
+  renderSolve();
+}
+function zoomKey() { return S.e.s.kind === 'jp' && S.e.s.id === 'kokugo' ? 'kokugo' : S.e.s.kind; }
+function renderSolve() {
+  const e = S.e, d = e.d, listen = e.s.kind === 'listen';
+  const z = ui.zoom[zoomKey()] || 1;
+  const reviewInfo = S.review ? '答え合わせ' : '目安' + d.min + '分';
+  $('#app').innerHTML =
+    '<div class="solve">' +
+    '<header class="sbar"><button class="back" data-act="back" aria-label="もどる">‹</button>' +
+    '<div class="ttl"><b>' + esc(titleOf(e)) + '</b><small>' + esc(e.ex.name) + '・' + d.pts + '点' + (d.choice ? '・' + esc(d.choice) : '') + '</small></div>' +
+    (S.review ? '<div class="timer"><span>' + S.review.sc + '<small>/' + S.review.mx + '</small></span><small>' + reviewInfo + '</small></div>'
+      : '<button class="timer" data-act="pause" aria-label="一時停止"><span id="tm">0:00</span><small>' + reviewInfo + '</small></button>') +
+    '</header>' +
+    '<div class="tools">' +
+    (listen ? '<div class="player"><button class="play" id="pl-p" data-act="play" aria-label="再生">▶</button>' +
+      '<input type="range" id="pl-r" min="0" max="1000" value="0" aria-label="位置"><span class="pt" id="pl-t">音声を準備中</span>' +
+      '<button class="tbtn" data-act="skip" data-s="-10">−10</button></div>' : '') +
+    (listen && S.review ? '<button class="tbtn" data-act="src" data-v="q" aria-pressed="' + (S.src === 'q') + '">問題</button><button class="tbtn" data-act="src" data-v="script" aria-pressed="' + (S.src === 'script') + '">スクリプト</button>' : '') +
+    '<span class="sp"></span><button class="tbtn" data-act="zoom" data-z="-1" aria-label="縮小">−</button><span class="zoomv" id="zv">' + Math.round(z * 100) + '%</span><button class="tbtn" data-act="zoom" data-z="1" aria-label="拡大">＋</button>' +
+    '</div>' +
+    '<main id="pages"></main><div class="spacer" id="spacer"></div>' +
+    '<section class="sheet' + (S.open ? ' open' : '') + '" id="sheet"></section>' +
+    '<div class="pause-cover" id="cover" hidden data-act="pause"><b>一時停止中</b><small>タップで再開</small></div>' +
+    '</div>';
+  renderSheet();
+  window.scrollTo(0, 0);
+  const pages = S.src === 'script' ? e.d.script : d.pages;
+  Pages.show($('#pages'), S.src === 'script' ? e.s.script : e.s.q, pages[0], pages[1], z, e.s.id === 'kokugo', S.src === 'script' ? e.s.scrop : e.s.crop);
+  if (listen) Player.load(e.s.audio, d.audio[0], d.audio[1]).catch(er => { const t = $('#pl-t'); if (t) t.textContent = er.message || '音声を開けませんでした'; });
+  if (!S.review) Timer.start(S.startSec || 0); else Timer.stop();
+}
+function renderSheet() {
+  const el = $('#sheet'); if (!el) return;
+  const e = S.e, d = e.d, rv = S.review;
+  const filled = S.order.filter(s => S.A[s]).length;
+  const g = rv ? grade(d, S.A) : null;
+  let h = '<div class="sheet-h"><button class="tog" data-act="sheet"><b>' + (rv ? '答え合わせ' : '解答') + '</b><small>' +
+    (rv ? g.score + ' / ' + g.max + '点' : filled + ' / ' + S.order.length) + '</small></button>' +
+    (rv ? '<button class="btn sub" data-act="to-result">結果</button>' : '<button class="btn" data-act="submit">採点する</button>') + '</div>';
+  h += '<div class="sheet-b"><div class="slots" id="slots">';
+  let idx = 0;
+  for (const it of d.items) {
+    const lab = it.sec && e.s.kind !== 'listen' && e.s.kind !== 'math' && e.s.kind !== 'info' ? '問' + it.sec : '';
+    h += '<div class="grp">' + (lab ? '<span class="lab">' + esc(lab) + '</span>' : '');
+    it.slots.forEach((s, i) => {
+      const v = S.A[s] || '';
+      let cls = 'slot';
+      if (rv) cls += g.okSlot[s] ? ' ok' : ' ng';
+      else { if (v) cls += ' filled'; if (idx === S.focus) cls += ' focus'; }
+      h += '<button class="' + cls + '" data-act="slot" data-i="' + idx + '"><small>' + esc(s) + '</small><b>' + esc(shown(v)) + '</b>' +
+        (rv && !g.okSlot[s] ? '<span class="cr">' + esc(answerText(it, i)) + '</span>' : '') + '</button>';
+      idx++;
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  if (!rv) {
+    const keys = ALPHA[e.s.id];
+    const cols = Math.min(8, Math.ceil((keys.length + 1) / 2));
+    h += '<div class="keys" style="--cols:' + cols + '">' + keys.map(k => '<button class="key" data-act="key" data-k="' + k + '">' + shown(k) + '</button>').join('') +
+      '<button class="key fn" data-act="key" data-k="del">消す</button></div>';
+  }
+  h += '</div>';
+  const old = $('#slots', el), top = old ? old.scrollTop : 0;
+  el.innerHTML = h;
+  el.classList.toggle('open', S.open);
+  const sp = $('#spacer'); if (sp) sp.style.height = (el.offsetHeight + 16) + 'px';
+  const box = $('#slots', el), f = $('.slot.focus', el);
+  if (box) {
+    box.scrollTop = top;
+    if (f) {
+      if (f.offsetTop < box.scrollTop) box.scrollTop = f.offsetTop - 4;
+      else if (f.offsetTop + f.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = f.offsetTop + f.offsetHeight - box.clientHeight + 4;
+    }
+  }
+}
+function typeKey(k) {
+  if (S.review) return;
+  const s = S.order[S.focus]; if (!s) return;
+  if (k === 'del') { if (S.A[s]) delete S.A[s]; else if (S.focus > 0) { S.focus--; delete S.A[S.order[S.focus]]; } }
+  else { S.A[s] = k; if (S.focus < S.order.length - 1) S.focus++; }
+  renderSheet(); saveDraftSoon();
+}
+let draftT = 0;
+function saveDraftSoon() { clearTimeout(draftT); draftT = setTimeout(saveDraft, 800); }
+function saveDraft() {
+  if (view !== 'solve' || !S.e || S.review) return;
+  const sec = Timer.now();
+  if (!Object.keys(S.A).length && sec < 20) return;
+  Store.setDraft(S.e.k, S.A, sec);
+}
+function leaveSolve() {
+  if (S.e && !S.review) { saveDraft(); Cloud.soon(); }
+  S.e = null;
+  Timer.stop(); Player.stop(); Pages.close();
+}
+function submit() {
+  const left = S.order.filter(s => !S.A[s]).length;
+  if (left && !confirm('まだ ' + left + ' か所 空いています。採点しますか？')) return;
+  const sec = Timer.now();
+  const att = Store.addAttempt(S.e.k, S.A, sec);
+  S.e = null;   // finished: leaving must not write a draft again
+  Cloud.soon();
+  Timer.stop(); Player.stop(); Pages.close();
+  go('result', { id: att.id }, true);
+}
+
+/* ---------- result view ---------- */
+function renderResult(id) {
+  const att = Store.doc.attempts[id]; if (!att) return go('home', null, true);
+  const e = BYK.get(att.k); if (!e) return go('home', null, true);
+  const g = grade(e.d, att.a);
+  const lim = e.d.min * 60, diff = att.sec - lim;
+  const pct = Math.round(g.score / g.max * 100);
+  let h = '<div class="result"><header class="sbar"><button class="back" data-act="home" aria-label="ホームへ">‹</button><div class="ttl"><b>' + esc(titleOf(e)) + ' の結果</b><small>' + esc(e.ex.name) + '</small></div></header>';
+  h += '<div class="res-top"><div class="big">' + g.score + '<small> / ' + g.max + '点</small></div>' +
+    '<div class="sub">' + pct + '%・時間 <b>' + mmss(att.sec) + '</b>（目安 ' + e.d.min + '分' + (diff > 0 ? '・<span style="color:var(--warn)">' + mmss(diff) + ' オーバー</span>' : '・' + mmss(-diff) + ' 余裕') + '）</div></div>';
+  h += '<div class="btns"><button class="btn" data-act="review" data-id="' + esc(id) + '">問題を見ながら答え合わせ</button><button class="btn line" data-act="retry" data-k="' + esc(att.k) + '">もう一度解く</button></div>';
+  h += '<h2>解答と正解</h2><div class="items">';
+  for (const r of g.rows) {
+    const it = r.it;
+    const cls = r.got === it.pts ? 'ok' : r.got > 0 ? 'part' : 'ng';
+    const mark = cls === 'ok' ? '○' : cls === 'part' ? '△' : '×';
+    const you = it.slots.map(s => att.a[s] ? shown(att.a[s]) : '－').join(',');
+    const right = it.slots.map((s, i) => answerText(it, i)).join(',');
+    const lab = (it.sec && e.s.kind !== 'listen' && e.s.kind !== 'math' && e.s.kind !== 'info' ? '問' + it.sec + ' ' : '') + it.slots.join(',');
+    const extra = [it.unordered ? '順不同' : '', it.each ? '各' + it.each + '点' : '', r.note].filter(Boolean).join('・');
+    h += '<div class="it ' + cls + '"><span class="mk">' + mark + '</span><span class="lb">' + esc(lab) + (extra ? '<small>' + esc(extra) + '</small>' : '') + '</span>' +
+      '<span class="pt">' + r.got + '/' + it.pts + '</span>' +
+      '<span class="an">あなた <b class="you">' + esc(you) + '</b>　正解 <b>' + esc(right) + '</b></span></div>';
+  }
+  h += '</div>';
+  const hist = (Store.byK().get(att.k) || []).slice().reverse();
+  if (hist.length) {
+    h += '<h2>この大問の記録</h2><div class="hist">' + hist.map(a => '<div><span>' + mdw(dayOf(a.at)) + ' ' + hhmm(a.at) + (a.id === id ? '（今回）' : '') + '</span><span>' + a.sc + '/' + a.mx + '点・' + mmss(a.sec) + '</span></div>').join('') + '</div>';
+  }
+  h += '<div class="btns" style="margin-top:14px"><button class="btn sub" data-act="home">ホームへ</button>' +
+    '<button class="btn danger" data-act="del-att" data-id="' + esc(id) + '">この記録を消す</button></div></div>';
+  $('#app').innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- home ---------- */
+function statusOf(k, byK) {
+  const dr = Store.draft(k);
+  const list = byK.get(k) || [];
+  const last = list[list.length - 1];
+  return { dr, last, best: list.reduce((m, a) => Math.max(m, a.sc / a.mx), -1), n: list.length };
+}
+function rowHtml(e, byK, withSubj) {
+  const st = statusOf(e.k, byK), d = e.d;
+  let right = '<span class="st">未</span>';
+  if (st.dr) right = '<span class="st draft">途中<small>' + mmss(st.dr.sec) + '</small></span>';
+  else if (st.last) {
+    const r = st.last.sc / st.last.mx, c = r >= 0.8 ? 'good' : r >= 0.6 ? 'mid' : 'bad';
+    right = '<span class="st ' + c + '">' + st.last.sc + '/' + st.last.mx + '<small>' + md(dayOf(st.last.at)) + (st.n > 1 ? '・' + st.n + '回' : '') + '</small></span>';
+  }
+  const over = ui.budget && d.min > ui.budget;
+  const label = withSubj ? '<span class="ex">' + esc(examLabel(e.ex) + ' ' + e.s.short) + '</span>・' : '';
+  return '<button class="row' + (over || d.skip ? ' dim' : '') + '" data-act="open" data-k="' + e.k + '"><span class="q">第' + d.n + '問</span>' +
+    '<span class="meta">' + label + d.pts + '点・目安' + d.min + '分' + (d.skip ? '・' + esc(d.skip) : d.choice ? '・選択' : '') + '</span>' + right + '</button>';
+}
+function recommend(byK) {
+  const t = today(), on = new Set(Store.subjects()), out = [];
+  for (const e of ALL) {
+    if (e.d.skip || !on.has(e.s.id)) continue;
+    if (ui.budget && e.d.min > ui.budget) continue;
+    const st = statusOf(e.k, byK);
+    const res = RESERVED[e.ex.id];
+    let sc;
+    if (st.dr) sc = 1000;
+    else if (res && t < res.until) continue;
+    else if (!st.n) sc = 500;
+    else if (st.last.sc / st.last.mx < 0.7 && dayGap(dayOf(st.last.at), t) >= 3) sc = 300;
+    else continue;
+    sc += PRIORITY[e.s.id] * 10 + (e.s.id === 'kokugo' && e.d.n >= 4 ? 15 : 0) + (e.ex.kind === '追試験' ? 5 : 0) + (e.ex.year === 2026 ? 2 : 0) - e.d.n * 0.1;
+    out.push({ e, sc });
+  }
+  // at most two per subject, so a short break shows a mix
+  const per = {}, pick = [];
+  for (const x of out.sort((a, b) => b.sc - a.sc)) {
+    if ((per[x.e.s.id] = (per[x.e.s.id] || 0) + 1) > 2 && x.sc < 1000) continue;
+    pick.push(x.e); if (pick.length >= 5) break;
+  }
+  return pick;
+}
+function renderHome() {
+  const byK = Store.byK();
+  const t = today();
+  const todays = Object.values(Store.doc.attempts).filter(a => dayOf(a.at) === t);
+  const mins = Math.round(todays.reduce((s, a) => s + a.sec, 0) / 60);
+  const on = Store.subjects();
+  if (!on.includes(ui.subj)) ui.subj = on[0];
+  let h = '<div class="home">';
+  h += '<div class="top"><h1>共テ過去問</h1><span class="days">本番まで<b>' + Math.max(0, daysLeft()) + '</b>日</span></div>';
+  h += '<div class="sync ' + Cloud.state + '">' + esc(Cloud.label()) + '</div>';
+  if (!Cloud.cfg && !LOCAL) {
+    h += '<div class="setup"><b>はじめに：鍵をつなぐ</b><p>問題のPDFは、一問一答アプリの記録と同じ非公開の置き場にあります。一問一答アプリと同じ鍵でつなぐと、問題を読み込めて、記録もPCとスマホでそろいます。</p>' +
+      '<button class="btn" data-act="goto-sync">つなぎ方を見る</button></div>';
+  }
+  h += '<div class="today"><div class="stat"><b>' + todays.length + '</b><span>今日解いた大問</span></div><div class="stat"><b>' + mins + '<small style="font-size:13px">分</small></b><span>今日の演習時間</span></div>' +
+    '<div class="stat"><b>' + Object.keys(Store.doc.attempts).length + '</b><span>これまでの合計</span></div></div>';
+  // spare-time picker + suggestions
+  h += '<h2>すき間時間で解く</h2><div class="chips">' + [[0, 'ぜんぶ'], [5, '5分'], [10, '10分'], [15, '15分'], [20, '20分'], [30, '30分']].map(([v, l]) =>
+    '<button class="chip" data-act="budget" data-v="' + v + '" aria-pressed="' + (ui.budget === v) + '">' + (v ? '〜' : '') + l + '</button>').join('') + '</div>';
+  const rec = recommend(byK);
+  h += '<div class="card" style="margin-top:10px">' + (rec.length ? rec.map(e => rowHtml(e, byK, true)).join('') :
+    '<div class="empty">' + (ui.budget ? ui.budget + '分以内で解ける未着手の大問はありません。時間を長くするか、下の科目から選んでください。' : 'おすすめはありません。下の科目から選んでください。') + '</div>') + '</div>';
+  h += '<p class="hint">途中の大問 → まだ解いていない大問（追試験から）→ 3日以上前に7割未満だった大問 の順に出します。2025・2026の本試験は通し演習の日まではおすすめに出しません。</p>';
+  // by subject
+  h += '<h2>科目から選ぶ</h2><div class="chips">' + on.map(id => '<button class="chip" data-act="subj" data-v="' + id + '" aria-pressed="' + (ui.subj === id) + '">' + esc(SUBJ.get(id).short) + '</button>').join('') + '</div><div style="height:10px"></div>';
+  for (const ex of CAT.exams) {
+    const s = ex.subjects.find(x => x.id === ui.subj); if (!s) continue;
+    const files = filesOf(s), have = files.every(p => Files.have.has(p));
+    const size = files.reduce((n, p) => n + Files.size(p), 0);
+    const es = s.daimon.map(d => BYK.get(ex.id + '.' + s.id + '.' + d.n));
+    const done = es.filter(e => (byK.get(e.k) || []).length).length;
+    const res = RESERVED[ex.id];
+    h += '<section class="card"><div class="card-h"><b>' + esc(ex.name) + '</b>' + (res && t < res.until ? '<span class="note">' + esc(res.label) + '</span>' : '') +
+      '<span class="sum">' + done + '/' + es.length + '問済・' + s.minutes + '分</span>' +
+      (have ? '<span class="dl have">✓ 保存済み</span>' : '<button class="dl" data-act="dl" data-ex="' + ex.id + '" data-s="' + s.id + '">⬇ 保存 ' + mb(size) + '</button>') + '</div>' +
+      es.map(e => rowHtml(e, byK, false)).join('') + '</section>';
+  }
+  // settings
+  h += '<h2 id="sync-sec">同期とオフライン</h2>' + syncHtml();
+  h += '<details class="more"><summary>使う科目・記録のファイル・このアプリについて</summary>' + moreHtml() + '</details>';
+  h += '</div>';
+  $('#app').innerHTML = h;
+}
+function syncHtml() {
+  let h = '<div class="panel"><h3>同期（PC・スマホで記録をそろえる）</h3><div class="sync ' + Cloud.state + '">' + esc(Cloud.label()) + '</div>';
+  if (Cloud.cfg) {
+    h += '<p>解いた記録と途中の答えは、ネットにつながったときに自動で送ります（オフラインで解いた分も、つながったときに送ります）。</p>' +
+      '<div class="btns"><button class="btn sub" data-act="sync-now">今すぐ同期</button><button class="btn line" data-act="export-setup">連携ファイルを作る</button>' +
+      '<button class="btn danger" data-act="disconnect">この端末の鍵を外す</button></div>';
+  } else {
+    h += '<p><b>方法1</b>：一問一答アプリで作った「公共政経_連携ファイル.json」（またはこのアプリの連携ファイル）を読み込む。</p>' +
+      '<div class="btns"><button class="btn" data-act="import">ファイルを読み込む</button></div>' +
+      '<p style="margin-top:12px"><b>方法2</b>：鍵（github_pat_…）を貼りつける。一問一答アプリと同じ鍵が使えます。</p>' +
+      '<textarea id="tok" rows="2" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>' +
+      '<div class="btns" style="margin-top:8px"><button class="btn" data-act="connect">つなぐ</button></div>' +
+      '<p class="muted" style="font-size:13px">PCで一問一答アプリの同期がつながっているブラウザなら、このページを開くだけで自動でつながります。</p>';
+  }
+  h += '<div class="msg" id="cloud-msg"></div></div>';
+  const on = Store.subjects();
+  let all = 0, got = 0, n = 0, m = 0;
+  for (const ex of CAT.exams) for (const s of ex.subjects) if (on.includes(s.id)) for (const p of filesOf(s)) { all += Files.size(p); n++; if (Files.have.has(p)) { got += Files.size(p); m++; } }
+  h += '<div class="panel"><h3>オフライン用に保存</h3><p>保存済み ' + m + ' / ' + n + ' ファイル（' + mb(got) + ' / ' + mb(all) + '）。保存した大問は電波がなくても解けます。開いた問題は自動で保存されます。</p>' +
+    '<div class="btns"><button class="btn" data-act="dl-all"' + (m === n ? ' disabled' : '') + '>使う科目をまとめて保存</button><button class="btn danger" data-act="clear-files">保存した問題を消す</button></div>' +
+    '<div class="bar-prog" id="dl-bar" hidden><i></i></div><div class="msg" id="dl-msg"></div></div>';
+  return h;
+}
+function moreHtml() {
+  const on = new Set(Store.subjects());
+  return '<div class="panel"><h3>使う科目</h3><p class="muted" style="font-size:13px">外した科目はおすすめ・一覧・まとめて保存から消えます（記録は残ります）。</p><div class="checks">' +
+    [...SUBJ.values()].map(s => '<label><input type="checkbox" data-act="subj-on" value="' + s.id + '"' + (on.has(s.id) ? ' checked' : '') + '>' + esc(s.name) + '</label>').join('') + '</div></div>' +
+    '<div class="panel"><h3>記録のファイル</h3><p>念のための控え。同期がつながっていれば普段は不要です。</p><div class="btns"><button class="btn sub" data-act="export">記録を書き出す</button><button class="btn line" data-act="import">ファイルを読み込む</button></div><div class="msg" id="bk-msg"></div></div>' +
+    '<p class="foot">問題：大学入試センターが公開した2025・2026年度の本試験・追試験。大問ごとの正解と配点は公式の「正解」から取り出しています。<br>' +
+    '目安時間：試験時間の92%（残りは見直し用）を、配点と問題の文章量で割り振ったもの。英語リスニングは実際の音声の長さ。数学ⅡBCの第4〜7問は3問選ぶ前提です。<br>' +
+    '化学2025の第6問は旧課程の人用なので一覧では薄く表示しています。<br>版 ' + esc(window.BUILD) + '</p>';
+}
+
+/* ---------- downloads ---------- */
+let dlBusy = false;
+async function downloadFiles(paths, label) {
+  if (dlBusy) return; dlBusy = true;
+  const need = paths.filter(p => !Files.have.has(p));
+  const total = need.reduce((n, p) => n + Files.size(p), 0);
+  let done = 0, failed = 0;
+  const msg = t => { const m = $('#dl-msg'); if (m) { m.textContent = t; m.classList.remove('bad'); } else toast(t); };
+  const bar = f => { const b = $('#dl-bar'); if (b) { b.hidden = false; b.firstElementChild.style.width = Math.round(f * 100) + '%'; } };
+  for (let i = 0; i < need.length; i++) {
+    const p = need[i];
+    try {
+      await Files.download(p, (f, got) => { bar(total ? (done + got) / total : 0); msg(label + ' 保存中… ' + (i + 1) + '/' + need.length + '（' + mb(done + got) + ' / ' + mb(total) + '）'); });
+    } catch (e) {
+      failed++;
+      if (e.kind === 'nokey' || e.kind === 'auth' || e.kind === 'offline') { msg(e.message); break; }
+    }
+    done += Files.size(p);
+  }
+  dlBusy = false;
+  await Files.refresh();
+  if (view === 'home') renderHome();
+  toast(failed ? '保存できなかったファイルがあります（' + failed + '）' : label + ' を保存しました', 4000);
+}
+
+/* ---------- files: backup and the setup file ---------- */
+function bkMsg(text, bad, id) { const el = $('#' + (id || 'bk-msg')); if (el) { el.textContent = text; el.classList.toggle('bad', !!bad); } else toast(text, 5000); }
+const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+async function saveFile(name, text) {
+  const blob = new Blob([text], { type: 'application/json' });
+  if (isIOS() && navigator.canShare && typeof File === 'function') {
+    try {
+      const f = new File([blob], name, { type: 'application/json' });
+      if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return 'shared'; }
+    } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  return 'downloaded';
+}
+function importFile(file) {
+  const r = new FileReader();
+  r.onerror = () => bkMsg('ファイルを読めませんでした。', true, 'cloud-msg');
+  r.onload = async () => {
+    let d = null;
+    try { d = JSON.parse(String(r.result).replace(/^﻿/, '')); } catch (e) { d = null; }
+    const cloud = d && (d.app === 'kps' || d.app === 'kkm') && d.cloud && typeof d.cloud.token === 'string' ? d.cloud : null;
+    const recs = d && d.app === 'kkm' && d.attempts ? d : null;
+    if (!cloud && !recs) { bkMsg('このアプリ（または一問一答アプリ）のファイルではないようです：' + file.name, true, 'cloud-msg'); return; }
+    let msg = '';
+    if (recs) { const res = mergeDoc(recs); Store.save(); if (res.changed || res.behind) Cloud.touch(); msg = '記録を読み込みました。'; }
+    if (cloud) {
+      bkMsg('連携ファイルを確かめています…', false, 'cloud-msg');
+      try { await Cloud.connect(cloud.token, cloud.repo); msg += '鍵をつなぎました。問題の読み込みと記録の同期ができます。'; }
+      catch (e) { renderHome(); bkMsg('つなげませんでした：' + e.message, true, 'cloud-msg'); return; }
+    }
+    await Files.refresh(); renderHome(); bkMsg(msg, false, 'cloud-msg');
+    Cloud.soon();
+  };
+  r.readAsText(file);
+}
+
+/* ---------- routing ---------- */
+function go(v, data, replace) {
+  const st = Object.assign({ v }, data || {});
+  if (replace) history.replaceState(st, ''); else history.pushState(st, '');
+  route(st);
+}
+function route(st) {
+  st = st || { v: 'home' };
+  if (view === 'solve' && st.v !== 'solve') leaveSolve();
+  view = st.v;
+  if (st.v === 'solve') {
+    const rv = st.review ? Store.doc.attempts[st.review] : null;
+    openSolve(st.k, { review: rv, fresh: st.fresh });
+  } else if (st.v === 'result') renderResult(st.id);
+  else { view = 'home'; renderHome(); if (st.y) requestAnimationFrame(() => window.scrollTo(0, st.y)); }
+}
+window.addEventListener('popstate', ev => route(ev.state));
+
+const UI = {
+  dataChanged() {
+    if (view === 'home') { const y = window.scrollY; renderHome(); window.scrollTo(0, y); }
+    else if (view === 'solve' && S.e && !S.review) {
+      // another device moved this 大問 further: take its answers if we have typed nothing since
+      const dr = Store.draft(S.e.k);
+      if (dr && !Object.keys(S.A).length && Object.keys(dr.a).length) { S.A = Object.assign({}, dr.a); renderSheet(); }
+    }
+  },
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'open') {
+    history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), '');
+    const att = (Store.byK().get(b.dataset.k) || []).slice(-1)[0];
+    // already solved (and not restarted): show the last result, which has 「もう一度解く」
+    if (att && !Store.draft(b.dataset.k)) return go('result', { id: att.id });
+    return go('solve', { k: b.dataset.k });
+  }
+  if (act === 'back') return history.length > 1 && history.state && history.state.v !== 'home' ? history.back() : go('home', null, true);
+  if (act === 'home') return go('home', null, true);
+  if (act === 'budget') { ui.budget = Number(b.dataset.v); saveUi(); return UI.dataChanged(); }
+  if (act === 'subj') { ui.subj = b.dataset.v; saveUi(); return UI.dataChanged(); }
+  if (act === 'sheet') { S.open = !S.open; return renderSheet(); }
+  if (act === 'slot') { S.focus = Number(b.dataset.i); if (!S.open) S.open = true; return renderSheet(); }
+  if (act === 'key') return typeKey(b.dataset.k);
+  if (act === 'submit') return submit();
+  if (act === 'pause') {
+    if (S.review) return;
+    if (Timer.running) { Timer.pause(); Timer.manual = true; $('#cover').hidden = false; Player.el && Player.el.pause(); saveDraft(); }
+    else { Timer.resume(); Timer.manual = false; $('#cover').hidden = true; }
+    return;
+  }
+  if (act === 'zoom') {
+    const Z = [1, 1.25, 1.5, 2, 2.5, 3];
+    const cur = ui.zoom[zoomKey()] || 1;
+    let i = Z.findIndex(z => z >= cur - 0.01); if (i < 0) i = 0;
+    i = Math.max(0, Math.min(Z.length - 1, i + Number(b.dataset.z)));
+    ui.zoom[zoomKey()] = Z[i]; saveUi();
+    $('#zv').textContent = Math.round(Z[i] * 100) + '%';
+    return Pages.setZoom(Z[i]);
+  }
+  if (act === 'play') return Player.toggle();
+  if (act === 'skip') return Player.skip(Number(b.dataset.s));
+  if (act === 'src') { S.src = b.dataset.v; Player.stop(); return renderSolve(); }
+  if (act === 'review') return go('solve', { k: Store.doc.attempts[b.dataset.id].k, review: b.dataset.id });
+  if (act === 'to-result') return history.back();
+  if (act === 'retry') return go('solve', { k: b.dataset.k, fresh: true });
+  if (act === 'del-att') { if (confirm('この記録を消しますか？（ほかの端末からも消えます）')) { Store.removeAttempt(b.dataset.id); Cloud.soon(); go('home', null, true); } return; }
+  if (act === 'goto-sync') { const s = $('#sync-sec'); if (s) s.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (act === 'dl') {
+    const ex = CAT.exams.find(x => x.id === b.dataset.ex), s = ex.subjects.find(x => x.id === b.dataset.s);
+    b.disabled = true; b.textContent = '保存中…';
+    return downloadFiles(filesOf(s), ex.name + ' ' + s.short);
+  }
+  if (act === 'dl-all') {
+    const on = Store.subjects(), list = [];
+    for (const ex of CAT.exams) for (const s of ex.subjects) if (on.includes(s.id)) list.push(...filesOf(s));
+    b.disabled = true;
+    return downloadFiles(list, '使う科目');
+  }
+  if (act === 'clear-files') { if (confirm('保存した問題PDFと音声を、この端末から消しますか？（記録は消えません）')) { await Files.clear(); renderHome(); } return; }
+  if (act === 'sync-now') return Cloud.sync();
+  if (act === 'connect') {
+    const tok = ($('#tok') || {}).value || '';
+    bkMsg('確かめています…', false, 'cloud-msg');
+    try { await Cloud.connect(tok); await Files.refresh(); renderHome(); bkMsg('つなぎました。', false, 'cloud-msg'); }
+    catch (e) { bkMsg(e.message, true, 'cloud-msg'); }
+    return;
+  }
+  if (act === 'disconnect') { if (confirm('この端末から鍵を外しますか？（記録と保存した問題は残ります。一問一答アプリには影響しません）')) { Cloud.disconnect(); renderHome(); } return; }
+  if (act === 'export-setup') {
+    if (!Cloud.cfg) return;
+    const how = await saveFile('共テ過去問_連携ファイル.json', JSON.stringify({ app: 'kkm', v: 1, cloud: Cloud.cfg }));
+    if (how !== 'cancel') bkMsg('連携ファイルを作りました。もう片方の端末でこのアプリを開き、「ファイルを読み込む」で読み込んでください。鍵が入っているので、人に渡さないでください。', false, 'cloud-msg');
+    return;
+  }
+  if (act === 'export') {
+    const name = '共テ過去問_記録_' + today() + '.json';
+    const how = await saveFile(name, JSON.stringify(recordsDoc()));
+    if (how !== 'cancel') bkMsg('書き出しました（' + Object.keys(Store.doc.attempts).length + '回分）。');
+    return;
+  }
+  if (act === 'import') { const f = $('#file-in'); f.value = ''; f.click(); return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'file-in' && t.files && t.files[0]) importFile(t.files[0]);
+  if (t.dataset && t.dataset.act === 'subj-on') {
+    const list = $$('input[data-act="subj-on"]').filter(x => x.checked).map(x => x.value);
+    if (!list.length) { t.checked = true; return; }
+    Store.setSubjects(list); Cloud.soon();
+    const y = window.scrollY; renderHome(); window.scrollTo(0, y);
+    const d = $('details.more'); if (d) d.open = true;
+  }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'pl-r') Player.seekFrac(Number(ev.target.value) / 1000);
+});
+document.addEventListener('keydown', ev => {
+  if (view !== 'solve' || S.review || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'INPUT' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const keys = ALPHA[S.e.s.id];
+  let k = ev.key === '−' ? '-' : ev.key.toLowerCase();
+  if (keys.includes(k)) { ev.preventDefault(); if (!S.open) S.open = true; return typeKey(k); }
+  if (k === 'backspace' || k === 'delete') { ev.preventDefault(); return typeKey('del'); }
+  if (k === 'arrowright' || k === 'arrowleft') { ev.preventDefault(); S.focus = Math.max(0, Math.min(S.order.length - 1, S.focus + (k === 'arrowright' ? 1 : -1))); renderSheet(); }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (view === 'solve' && !S.review && Timer.running) { Timer.pause(); saveDraft(); }
+    Cloud.onHidden();
+  } else {
+    if (view === 'solve' && !S.review && !Timer.manual) Timer.resume();
+    Cloud.onVisible();
+  }
+});
+window.addEventListener('pagehide', () => { if (view === 'solve') saveDraft(); });
+let rzT = 0;
+window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (view === 'solve') { Pages.layout(); Pages.setZoom(Pages.zoom); renderSheet(); } }, 200); });
+
+/* ---------- self test (open with #selftest) ---------- */
+function selftest() {
+  const out = [], ok = (c, m) => out.push((c ? 'PASS ' : 'FAIL ') + m);
+  const d = { pts: 20, items: [
+    { slots: ['1'], ans: ['3'], pts: 3 },
+    { slots: ['2', '3'], ans: ['2', '5'], pts: 4, unordered: true },
+    { slots: ['4', '5'], ans: ['1', '6'], pts: 6, unordered: true, each: 3 },
+    { slots: ['6'], ans: ['2'], pts: 5, partial: { vals: '146', pts: 2 } },
+    { slots: ['7', '8'], ans: ['12', ''], pts: 2, cond: { on: '7', map: { 1: '5', 2: '2' }, slot: '8' } },
+  ] };
+  ok(grade(d, { 1: '3', 2: '5', 3: '2', 4: '6', 5: '1', 6: '2', 7: '2', 8: '2' }).score === 20, 'all right (unordered swapped, cond 2→2)');
+  ok(grade(d, { 1: '3', 2: '5', 3: '5', 4: '6', 5: '6', 6: '4', 7: '1', 8: '2' }).score === 3 + 0 + 3 + 2 + 0, 'unordered duplicate, each, partial, cond mismatch');
+  ok(grade(d, {}).score === 0, 'empty');
+  const m = { pts: 4, items: [{ slots: ['ア', 'イ'], ans: ['1', '-'], pts: 3 }, { slots: ['ウ'], ans: ['0'], pts: 1, dep: ['ア', 'イ'] }] };
+  ok(grade(m, { ア: '1', イ: '-', ウ: '0' }).score === 4, 'math dep satisfied');
+  ok(grade(m, { ア: '2', イ: '-', ウ: '0' }).score === 0, 'math dep not satisfied');
+  const p = { pts: 3, items: [{ slots: ['ク', 'ケ', 'コ'], ans: ['3', '0', '3'], pts: 3, unordered: ['ケ', 'コ'] }] };
+  ok(grade(p, { ク: '3', ケ: '3', コ: '0' }).score === 3, 'partial unordered');
+  ok(grade(p, { ク: '0', ケ: '3', コ: '3' }).score === 0, 'partial unordered keeps first fixed');
+  // catalog sanity: every 大問 adds up
+  let bad = 0; for (const e of ALL) if (e.d.items.reduce((s, it) => s + it.pts, 0) !== e.d.pts) bad++;
+  ok(bad === 0, 'catalog points add up (' + ALL.length + ' 大問)');
+  // merge
+  const save = Store.doc;
+  Store.doc = { app: 'kkm', attempts: { a: { id: 'a', k: 'x', at: 1 } }, drafts: { x: { a: {}, sec: 1, at: 5 } }, del: {}, prefs: { at: 0 } };
+  const r1 = mergeDoc({ attempts: { b: { id: 'b', k: 'y', at: 2 } }, drafts: { x: { x: 1, at: 9 } }, del: {} });
+  ok(r1.changed && r1.behind && Store.doc.attempts.b && Store.doc.drafts.x.x, 'merge union + newer draft wins');
+  const r2 = mergeDoc({ attempts: {}, del: { a: 3 }, drafts: {} });
+  ok(!Store.doc.attempts.a && r2.changed, 'merge delete');
+  Store.doc = save;
+  const fails = out.filter(x => x.startsWith('FAIL')).length;
+  document.title = 'SELFTEST ' + (fails ? 'FAIL ' + fails : 'OK');
+  $('#app').innerHTML = '<pre style="padding:16px">' + esc(out.join('\n')) + '</pre>';
+}
+
+/* ---------- start ---------- */
+(async function start() {
+  Store.init();
+  if (location.hash === '#selftest') return selftest();
+  Cloud.init();
+  await Files.refresh();
+  history.replaceState({ v: 'home' }, '');
+  route({ v: 'home' });
+  const m = /^#k=([\w.]+)$/.exec(location.hash);   // link straight to a 大問: #k=2026t.kosei.1
+  if (m && BYK.has(m[1])) go('solve', { k: m[1] });
+  if (Cloud.from === 'kps') toast('一問一答アプリの鍵でつなぎました', 4000);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+  var hadSW = !!navigator.serviceWorker.controller;
+  /* a new version took over: reload right away if the home screen is showing */
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW && view === 'home') location.reload(); });
+}
+
+</script>
+</body>
+</html>
