@@ -1,5 +1,5 @@
 /* Offline cache for the app itself (build.py writes VERSION). Problem PDFs and audio are kept by the page in 'kkm-files-v1'. */
-const VERSION = 'a6f9e4af25ab';
+const VERSION = '6ebc48765315';
 const CACHE = 'kkm-app-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'pdfjs/pdf.min.mjs', 'pdfjs/pdf.worker.min.mjs', 'pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap'];
